@@ -1,0 +1,1249 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Tourney:wght@500;600;700;800;900&display=swap");
+
+:root {
+    --BackgroundPrimary: #0d1117;
+    --BackgroundSecondary: #151b23;
+    --BackgroundTertiary: #010409;
+    --BackgroundElevated: #1c2229;
+    --BorderDefault: #30363d;
+    --BorderMuted: #21262d;
+    --TextPrimary: #e6edf3;
+    --TextSecondary: #9198a1;
+    --TextMuted: #6e7681;
+    --AccentPrimary: #58a6ff;
+    --AccentPrimaryHover: #79b8ff;
+    --AccentSuccess: #3fb950;
+    --AccentDanger: #f85149;
+    --AccentWarning: #d29922;
+    --FontDisplay: "Tourney", sans-serif;
+    --FontBody: "Space Grotesk", sans-serif;
+    --FontMono:
+        ui-monospace, "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+    --RadiusSmall: 6px;
+    --RadiusMedium: 10px;
+    --RadiusLarge: 16px;
+    --RadiusFull: 999px;
+    --ShadowFloating: 0 8px 24px rgba(1, 4, 9, 0.55);
+    --ShadowCard: 0 1px 0 rgba(1, 4, 9, 0.4);
+    --TransitionFast: 150ms ease;
+    --TransitionBase: 220ms ease;
+    --LayoutMaxWidth: 1180px;
+    --NavigationHeight: 64px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    background-color: var(--BackgroundPrimary);
+    background-image:
+        linear-gradient(rgba(240, 246, 252, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 246, 252, 0.03) 1px, transparent 1px);
+    background-size: 42px 42px;
+    color: var(--TextPrimary);
+    font-family: var(--FontBody);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+::selection {
+    background-color: var(--AccentPrimary);
+    color: var(--BackgroundTertiary);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--BackgroundPrimary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--BorderDefault);
+    border-radius: var(--RadiusFull);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--TextMuted);
+}
+
+.LayoutContainer {
+    max-width: var(--LayoutMaxWidth);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.SectionLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--FontMono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--AccentPrimary);
+    margin-bottom: 14px;
+}
+
+.SectionLabel::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background-color: var(--AccentPrimary);
+}
+
+.SectionHeading {
+    font-family: var(--FontDisplay);
+    font-weight: 800;
+    font-size: clamp(32px, 4.5vw, 48px);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.SectionDescription {
+    color: var(--TextSecondary);
+    font-size: 17px;
+    max-width: 680px;
+    margin-bottom: 48px;
+}
+
+.FloatingNavbar {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 500;
+    width: min(calc(100% - 32px), 960px);
+    height: var(--NavigationHeight);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 10px 0 20px;
+    background-color: rgba(21, 27, 35, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusFull);
+    box-shadow: var(--ShadowFloating);
+    transition:
+        top var(--TransitionBase),
+        box-shadow var(--TransitionBase);
+}
+
+.FloatingNavbar.NavigationHidden {
+    top: -90px;
+}
+
+.NavigationBrand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--FontDisplay);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    color: var(--TextPrimary);
+    white-space: nowrap;
+}
+
+.NavigationBrand i {
+    color: var(--AccentPrimary);
+    font-size: 18px;
+}
+
+.NavigationLinks {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.NavigationLink {
+    position: relative;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--TextSecondary);
+    border-radius: var(--RadiusFull);
+    transition:
+        color var(--TransitionFast),
+        background-color var(--TransitionFast);
+    white-space: nowrap;
+}
+
+.NavigationLink:hover {
+    color: var(--TextPrimary);
+    background-color: var(--BackgroundElevated);
+}
+
+.NavigationLink.NavigationLinkActive {
+    color: var(--BackgroundPrimary);
+    background-color: var(--AccentPrimary);
+}
+
+.NavigationActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.NavigationIconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--RadiusFull);
+    border: 1px solid var(--BorderDefault);
+    color: var(--TextPrimary);
+    background-color: var(--BackgroundTertiary);
+    transition:
+        border-color var(--TransitionFast),
+        transform var(--TransitionFast);
+    flex-shrink: 0;
+}
+
+.NavigationIconButton:hover {
+    border-color: var(--AccentPrimary);
+    transform: translateY(-1px);
+}
+
+.NavigationMenuToggle {
+    display: none;
+}
+
+.FloatingMenuPanel {
+    position: fixed;
+    top: 92px;
+    right: 16px;
+    z-index: 499;
+    width: min(calc(100% - 32px), 320px);
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusLarge);
+    box-shadow: var(--ShadowFloating);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition:
+        opacity var(--TransitionBase),
+        transform var(--TransitionBase),
+        visibility var(--TransitionBase);
+}
+
+.FloatingMenuPanel.FloatingMenuPanelOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.FloatingMenuPanel .NavigationLink {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--RadiusMedium);
+}
+
+.FloatingSidebar {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 6px;
+    background-color: rgba(21, 27, 35, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusFull);
+    box-shadow: var(--ShadowFloating);
+}
+
+.SidebarLink {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--RadiusFull);
+    color: var(--TextMuted);
+    font-size: 15px;
+    transition:
+        color var(--TransitionFast),
+        background-color var(--TransitionFast);
+}
+
+.SidebarLink:hover,
+.SidebarLink.SidebarLinkActive {
+    color: var(--BackgroundPrimary);
+    background-color: var(--AccentPrimary);
+}
+
+.SidebarLink::after {
+    content: attr(data-label);
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--BackgroundTertiary);
+    border: 1px solid var(--BorderDefault);
+    color: var(--TextPrimary);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: var(--RadiusSmall);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity var(--TransitionFast),
+        visibility var(--TransitionFast);
+    pointer-events: none;
+}
+
+.SidebarLink:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ScrollTopButton {
+    position: fixed;
+    bottom: 28px;
+    right: 24px;
+    z-index: 450;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--RadiusFull);
+    background-color: var(--AccentPrimary);
+    color: var(--BackgroundTertiary);
+    font-size: 16px;
+    box-shadow: var(--ShadowFloating);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition:
+        opacity var(--TransitionBase),
+        transform var(--TransitionBase),
+        visibility var(--TransitionBase);
+}
+
+.ScrollTopButton.ScrollTopButtonVisible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ScrollTopButton:hover {
+    background-color: var(--AccentPrimaryHover);
+}
+
+main {
+    padding-top: 150px;
+}
+
+.HeroSection {
+    position: relative;
+    padding-bottom: 72px;
+}
+
+.HeroBadgeRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.HeroBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    font-family: var(--FontMono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--TextSecondary);
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusFull);
+}
+
+.HeroBadge i {
+    color: var(--AccentSuccess);
+    font-size: 11px;
+}
+
+.HeroTitle {
+    font-family: var(--FontDisplay);
+    font-weight: 900;
+    font-size: clamp(56px, 11vw, 132px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--TextPrimary);
+    margin-bottom: 24px;
+}
+
+.HeroTitle span {
+    color: var(--AccentPrimary);
+}
+
+.HeroSubtitle {
+    font-size: clamp(17px, 2vw, 21px);
+    color: var(--TextSecondary);
+    max-width: 640px;
+    margin-bottom: 36px;
+}
+
+.HeroSubtitle strong {
+    color: var(--TextPrimary);
+    font-weight: 600;
+}
+
+.HeroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 56px;
+}
+
+.ButtonPrimary,
+.ButtonSecondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: var(--RadiusMedium);
+    transition:
+        transform var(--TransitionFast),
+        border-color var(--TransitionFast),
+        background-color var(--TransitionFast);
+    border: 1px solid transparent;
+}
+
+.ButtonPrimary {
+    background-color: var(--AccentPrimary);
+    color: var(--BackgroundTertiary);
+}
+
+.ButtonPrimary:hover {
+    background-color: var(--AccentPrimaryHover);
+    transform: translateY(-2px);
+}
+
+.ButtonSecondary {
+    background-color: var(--BackgroundSecondary);
+    border-color: var(--BorderDefault);
+    color: var(--TextPrimary);
+}
+
+.ButtonSecondary:hover {
+    border-color: var(--AccentPrimary);
+    transform: translateY(-2px);
+}
+
+.HeroTerminal {
+    background-color: var(--BackgroundTertiary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusLarge);
+    overflow: hidden;
+    max-width: 720px;
+    box-shadow: var(--ShadowCard);
+}
+
+.TerminalHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background-color: var(--BackgroundSecondary);
+    border-bottom: 1px solid var(--BorderDefault);
+}
+
+.TerminalDot {
+    width: 11px;
+    height: 11px;
+    border-radius: var(--RadiusFull);
+    background-color: var(--BorderDefault);
+}
+
+.TerminalTitle {
+    margin-left: 8px;
+    font-family: var(--FontMono);
+    font-size: 12px;
+    color: var(--TextMuted);
+}
+
+.TerminalBody {
+    padding: 20px 22px;
+    font-family: var(--FontMono);
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--TextPrimary);
+    overflow-x: auto;
+}
+
+.TerminalPrompt {
+    color: var(--AccentSuccess);
+}
+
+.TerminalComment {
+    color: var(--TextMuted);
+}
+
+.StatsSection {
+    padding: 48px 0;
+    border-top: 1px solid var(--BorderMuted);
+    border-bottom: 1px solid var(--BorderMuted);
+}
+
+.StatsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: var(--BorderMuted);
+}
+
+.StatCard {
+    background-color: var(--BackgroundPrimary);
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.StatValue {
+    font-family: var(--FontDisplay);
+    font-weight: 800;
+    font-size: 38px;
+    color: var(--TextPrimary);
+}
+
+.StatLabel {
+    font-size: 13px;
+    color: var(--TextSecondary);
+    font-weight: 500;
+}
+
+section {
+    padding: 96px 0;
+    scroll-margin-top: 110px;
+}
+
+.InstallationTabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.InstallationTabButton {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--TextSecondary);
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusFull);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transition:
+        color var(--TransitionFast),
+        border-color var(--TransitionFast),
+        background-color var(--TransitionFast);
+}
+
+.InstallationTabButton:hover {
+    color: var(--TextPrimary);
+    border-color: var(--AccentPrimary);
+}
+
+.InstallationTabButton.InstallationTabButtonActive {
+    color: var(--BackgroundPrimary);
+    background-color: var(--AccentPrimary);
+    border-color: var(--AccentPrimary);
+}
+
+.InstallationPanel {
+    display: none;
+}
+
+.InstallationPanel.InstallationPanelActive {
+    display: block;
+}
+
+.InstallationNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px 18px;
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-left: 3px solid var(--AccentPrimary);
+    border-radius: var(--RadiusMedium);
+    color: var(--TextSecondary);
+    font-size: 14px;
+}
+
+.InstallationNote i {
+    color: var(--AccentPrimary);
+    margin-top: 2px;
+}
+
+.CodeBlock {
+    position: relative;
+    background-color: var(--BackgroundTertiary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusMedium);
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.CodeBlockHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 16px;
+    background-color: var(--BackgroundSecondary);
+    border-bottom: 1px solid var(--BorderDefault);
+    font-family: var(--FontMono);
+    font-size: 12px;
+    color: var(--TextMuted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.CopyButton {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--TextSecondary);
+    padding: 4px 9px;
+    border-radius: var(--RadiusSmall);
+    transition:
+        color var(--TransitionFast),
+        background-color var(--TransitionFast);
+}
+
+.CopyButton:hover {
+    color: var(--TextPrimary);
+    background-color: var(--BackgroundElevated);
+}
+
+.CopyButton.CopyButtonCopied {
+    color: var(--AccentSuccess);
+}
+
+.CodeBlock pre {
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: var(--FontMono);
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--TextPrimary);
+}
+
+.CodeBlock code {
+    font-family: var(--FontMono);
+}
+
+.TokenKeyword {
+    color: #ff7b72;
+}
+
+.TokenString {
+    color: #a5d6ff;
+}
+
+.TokenFlag {
+    color: #79c0ff;
+}
+
+.TokenComment {
+    color: var(--TextMuted);
+}
+
+.QuickStartGrid {
+    display: grid;
+    gap: 16px;
+}
+
+.ToolsHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.SearchInputWrapper {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+}
+
+.SearchInputWrapper i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--TextMuted);
+    font-size: 14px;
+}
+
+.SearchInput {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusFull);
+    color: var(--TextPrimary);
+    font-family: var(--FontBody);
+    font-size: 14px;
+    transition: border-color var(--TransitionFast);
+}
+
+.SearchInput::placeholder {
+    color: var(--TextMuted);
+}
+
+.SearchInput:focus {
+    outline: none;
+    border-color: var(--AccentPrimary);
+}
+
+.CategoryFilterRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.CategoryFilterButton {
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--TextSecondary);
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusFull);
+    transition:
+        color var(--TransitionFast),
+        border-color var(--TransitionFast),
+        background-color var(--TransitionFast);
+}
+
+.CategoryFilterButton:hover {
+    color: var(--TextPrimary);
+}
+
+.CategoryFilterButton.CategoryFilterButtonActive {
+    color: var(--BackgroundPrimary);
+    background-color: var(--AccentPrimary);
+    border-color: var(--AccentPrimary);
+}
+
+.CategoryGroup {
+    margin-bottom: 44px;
+}
+
+.CategoryGroupHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--BorderMuted);
+}
+
+.CategoryIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--RadiusMedium);
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    color: var(--AccentPrimary);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.CategoryGroupTitle {
+    font-family: var(--FontDisplay);
+    font-weight: 700;
+    font-size: 23px;
+}
+
+.CategoryGroupCount {
+    margin-left: auto;
+    font-family: var(--FontMono);
+    font-size: 12px;
+    color: var(--TextMuted);
+    border: 1px solid var(--BorderDefault);
+    padding: 4px 10px;
+    border-radius: var(--RadiusFull);
+}
+
+.ToolGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.ToolCard {
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusMedium);
+    padding: 20px;
+    transition:
+        border-color var(--TransitionFast),
+        transform var(--TransitionFast);
+}
+
+.ToolCard:hover {
+    border-color: var(--AccentPrimary);
+    transform: translateY(-3px);
+}
+
+.ToolCardName {
+    font-family: var(--FontMono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--TextPrimary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    word-break: break-word;
+}
+
+.ToolCardName i {
+    color: var(--AccentSuccess);
+    font-size: 12px;
+}
+
+.ToolCardDescription {
+    font-size: 13.5px;
+    color: var(--TextSecondary);
+    line-height: 1.6;
+}
+
+.ToolGroupHidden {
+    display: none !important;
+}
+
+.EmptyResultsMessage {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--TextMuted);
+    font-size: 15px;
+}
+
+.EmptyResultsMessage.EmptyResultsMessageVisible {
+    display: block;
+}
+
+.StructureLayout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.StructureTree {
+    background-color: var(--BackgroundTertiary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusMedium);
+    padding: 24px 28px;
+    font-family: var(--FontMono);
+    font-size: 14px;
+    line-height: 2;
+    color: var(--TextSecondary);
+    overflow-x: auto;
+}
+
+.StructureTree .TreeRoot {
+    color: var(--AccentPrimary);
+    font-weight: 700;
+}
+
+.StructureTree .TreeFile {
+    color: var(--TextPrimary);
+}
+
+.StructureNotes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.StructureNoteCard {
+    display: flex;
+    gap: 14px;
+    padding: 18px;
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusMedium);
+}
+
+.StructureNoteIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--RadiusSmall);
+    background-color: var(--BackgroundElevated);
+    color: var(--AccentPrimary);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.StructureNoteTitle {
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 14.5px;
+}
+
+.StructureNoteText {
+    font-size: 13.5px;
+    color: var(--TextSecondary);
+    line-height: 1.6;
+}
+
+.ConventionsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.ConventionCard {
+    display: flex;
+    gap: 16px;
+    padding: 22px;
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusMedium);
+}
+
+.ConventionNumber {
+    font-family: var(--FontDisplay);
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--AccentPrimary);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.ConventionTitle {
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.ConventionText {
+    font-size: 13.5px;
+    color: var(--TextSecondary);
+    line-height: 1.6;
+}
+
+.ContributingGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.StepList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.StepItem {
+    display: flex;
+    gap: 18px;
+}
+
+.StepNumber {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--RadiusFull);
+    border: 1px solid var(--BorderDefault);
+    background-color: var(--BackgroundSecondary);
+    font-family: var(--FontMono);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--AccentPrimary);
+    flex-shrink: 0;
+}
+
+.StepTitle {
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+.StepText {
+    font-size: 13.5px;
+    color: var(--TextSecondary);
+    line-height: 1.6;
+}
+
+.StepText code {
+    font-family: var(--FontMono);
+    background-color: var(--BackgroundSecondary);
+    border: 1px solid var(--BorderDefault);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    color: var(--AccentPrimary);
+}
+
+.ResponsibleUseCard {
+    display: flex;
+    gap: 16px;
+    padding: 24px;
+    background-color: rgba(248, 81, 73, 0.08);
+    border: 1px solid rgba(248, 81, 73, 0.4);
+    border-radius: var(--RadiusMedium);
+    margin-top: 28px;
+}
+
+.ResponsibleUseIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--RadiusMedium);
+    background-color: rgba(248, 81, 73, 0.14);
+    color: var(--AccentDanger);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.ResponsibleUseTitle {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: var(--TextPrimary);
+}
+
+.ResponsibleUseText {
+    font-size: 13.5px;
+    color: var(--TextSecondary);
+    line-height: 1.7;
+}
+
+.SiteFooter {
+    border-top: 1px solid var(--BorderMuted);
+    padding: 56px 0 36px;
+}
+
+.FooterGrid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 44px;
+}
+
+.FooterBrand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--FontDisplay);
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.FooterBrand i {
+    color: var(--AccentPrimary);
+}
+
+.FooterTagline {
+    color: var(--TextMuted);
+    font-size: 13.5px;
+    max-width: 280px;
+    line-height: 1.6;
+}
+
+.FooterColumnTitle {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--TextMuted);
+    margin-bottom: 16px;
+}
+
+.FooterLinkList {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.FooterLink {
+    font-size: 14px;
+    color: var(--TextSecondary);
+    transition: color var(--TransitionFast);
+    width: fit-content;
+}
+
+.FooterLink:hover {
+    color: var(--AccentPrimary);
+}
+
+.FooterBottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 28px;
+    border-top: 1px solid var(--BorderMuted);
+    font-size: 13px;
+    color: var(--TextMuted);
+}
+
+.FooterSocialRow {
+    display: flex;
+    gap: 10px;
+}
+
+@media (max-width: 980px) {
+    .NavigationLinks {
+        display: none;
+    }
+
+    .NavigationMenuToggle {
+        display: flex;
+    }
+
+    .FloatingSidebar {
+        display: none;
+    }
+
+    .StatsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .StructureLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .ContributingGrid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+    }
+
+    .ConventionsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .FooterGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .FloatingNavbar {
+        padding: 0 8px 0 18px;
+    }
+
+    main {
+        padding-top: 130px;
+    }
+
+    section {
+        padding: 64px 0;
+    }
+
+    .HeroActions {
+        flex-direction: column;
+    }
+
+    .ButtonPrimary,
+    .ButtonSecondary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .StatsGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .StatCard {
+        padding: 18px;
+    }
+
+    .FooterGrid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .ToolsHeader {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .SearchInputWrapper {
+        max-width: none;
+    }
+}
