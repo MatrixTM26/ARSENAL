@@ -1,1249 +1,2836 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Tourney:wght@500;600;700;800;900&display=swap");
-
 :root {
-    --BackgroundPrimary: #0d1117;
-    --BackgroundSecondary: #151b23;
-    --BackgroundTertiary: #010409;
-    --BackgroundElevated: #1c2229;
+    --BgDeep: #080b10;
+    --BgCanvas: #0d1117;
+    --BgSurface: #11161d;
+    --BgGlassTop: rgba(22, 27, 34, 0.78);
+    --BgGlassBottom: rgba(13, 17, 23, 0.7);
+    --BgInset: #010409;
+    --BgHover: rgba(38, 46, 56, 0.75);
+    --GlassRim: rgba(230, 237, 243, 0.12);
     --BorderDefault: #30363d;
     --BorderMuted: #21262d;
+    --BorderStrong: #484f58;
     --TextPrimary: #e6edf3;
-    --TextSecondary: #9198a1;
-    --TextMuted: #6e7681;
+    --TextSecondary: #c9d1d9;
+    --TextMuted: #8b949e;
     --AccentPrimary: #58a6ff;
-    --AccentPrimaryHover: #79b8ff;
-    --AccentSuccess: #3fb950;
-    --AccentDanger: #f85149;
-    --AccentWarning: #d29922;
-    --FontDisplay: "Tourney", sans-serif;
-    --FontBody: "Space Grotesk", sans-serif;
+    --AccentSolid: #1f6feb;
+    --AccentSolidHover: #388bfd;
+    --AccentSoft: rgba(88, 166, 255, 0.1);
+    --AccentBorder: rgba(88, 166, 255, 0.35);
+    --GradientNav: linear-gradient(
+        90deg,
+        #1f6feb 0%,
+        #58a6ff 55%,
+        #79c0ff 100%
+    );
+    --GradientScroll: linear-gradient(180deg, #1f6feb 0%, #58a6ff 100%);
+    --GradientRainbow: linear-gradient(
+        120deg,
+        #ff5e62,
+        #ff9966,
+        #f7df1e,
+        #3fb950,
+        #58a6ff,
+        #bc8cff,
+        #ff5e62
+    );
+    --FontDisplay: "Tourney", "Space Grotesk", sans-serif;
+    --FontBody:
+        "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
     --FontMono:
-        ui-monospace, "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
-    --RadiusSmall: 6px;
-    --RadiusMedium: 10px;
-    --RadiusLarge: 16px;
-    --RadiusFull: 999px;
-    --ShadowFloating: 0 8px 24px rgba(1, 4, 9, 0.55);
-    --ShadowCard: 0 1px 0 rgba(1, 4, 9, 0.4);
-    --TransitionFast: 150ms ease;
-    --TransitionBase: 220ms ease;
-    --LayoutMaxWidth: 1180px;
-    --NavigationHeight: 64px;
+        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+    --RadiusXs: 4px;
+    --RadiusSm: 6px;
+    --RadiusMd: 8px;
+    --RadiusLg: 10px;
+    --ShadowGlass:
+        inset 0 1px 0 rgba(230, 237, 243, 0.06), 0 10px 28px rgba(1, 4, 9, 0.52);
+    --ShadowFloat:
+        inset 0 1px 0 rgba(230, 237, 243, 0.08), 0 12px 34px rgba(1, 4, 9, 0.72);
+    --ShadowModal:
+        inset 0 1px 0 rgba(230, 237, 243, 0.08), 0 24px 64px rgba(1, 4, 9, 0.88);
+    --EaseSpring: cubic-bezier(0.16, 1, 0.3, 1);
+    --EaseSmooth: cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-* {
-    margin: 0;
-    padding: 0;
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 110px;
-}
-
-body {
-    background-color: var(--BackgroundPrimary);
-    background-image:
-        linear-gradient(rgba(240, 246, 252, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(240, 246, 252, 0.03) 1px, transparent 1px);
-    background-size: 42px 42px;
-    color: var(--TextPrimary);
-    font-family: var(--FontBody);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-ul {
-    list-style: none;
-}
-
-img,
-svg {
-    display: block;
-    max-width: 100%;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-    border: none;
-    background: none;
-    color: inherit;
-}
-
-::selection {
-    background-color: var(--AccentPrimary);
-    color: var(--BackgroundTertiary);
+    scroll-padding-top: 88px;
+    overflow-x: clip;
+    background-color: var(--BgDeep);
+    scrollbar-width: thin;
+    scrollbar-color: #30363d #080b10;
 }
 
 ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--BackgroundPrimary);
+    background: var(--BgDeep);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--BorderDefault);
-    border-radius: var(--RadiusFull);
+    background: var(--GradientScroll);
+    border-radius: 2px;
+    border: 2px solid var(--BgDeep);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--TextMuted);
+    background: linear-gradient(180deg, #388bfd 0%, #79c0ff 100%);
 }
 
-.LayoutContainer {
-    max-width: var(--LayoutMaxWidth);
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-.SectionLabel {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--FontMono);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--AccentPrimary);
-    margin-bottom: 14px;
-}
-
-.SectionLabel::before {
-    content: "";
-    width: 18px;
-    height: 2px;
-    background-color: var(--AccentPrimary);
-}
-
-.SectionHeading {
-    font-family: var(--FontDisplay);
-    font-weight: 800;
-    font-size: clamp(32px, 4.5vw, 48px);
-    letter-spacing: 0.01em;
-    line-height: 1.1;
-    margin-bottom: 16px;
-}
-
-.SectionDescription {
+body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--BgDeep);
     color: var(--TextSecondary);
-    font-size: 17px;
-    max-width: 680px;
-    margin-bottom: 48px;
+    font-family: var(--FontBody);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-.FloatingNavbar {
+.LiquidAmbient {
     position: fixed;
-    top: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 500;
-    width: min(calc(100% - 32px), 960px);
-    height: var(--NavigationHeight);
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.LiquidPool {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.14;
+    will-change: transform;
+}
+
+.PoolOne {
+    width: 48vw;
+    height: 48vw;
+    max-width: 640px;
+    max-height: 640px;
+    top: -16%;
+    left: -10%;
+    background: radial-gradient(circle, #1f6feb 0%, transparent 70%);
+    animation: DriftOne 24s ease-in-out infinite alternate;
+}
+
+.PoolTwo {
+    width: 42vw;
+    height: 42vw;
+    max-width: 560px;
+    max-height: 560px;
+    bottom: -14%;
+    right: -8%;
+    background: radial-gradient(circle, #30363d 0%, transparent 72%);
+    opacity: 0.24;
+    animation: DriftTwo 28s ease-in-out infinite alternate;
+}
+
+@keyframes DriftOne {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(7vw, 6vh, 0);
+    }
+}
+
+@keyframes DriftTwo {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-6vw, -5vh, 0);
+    }
+}
+
+.CanvasGridLayer {
+    position: fixed;
+    inset: -40px 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, rgba(48, 54, 61, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 54, 61, 0.24) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0.2) 55%,
+        rgba(0, 0, 0, 0.05) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0.2) 55%,
+        rgba(0, 0, 0, 0.05) 100%
+    );
+    will-change: transform;
+}
+
+.GlassSurface {
+    background: linear-gradient(
+        160deg,
+        var(--BgGlassTop) 0%,
+        var(--BgGlassBottom) 100%
+    );
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border: 1px solid var(--BorderDefault);
+    border-top-color: var(--GlassRim);
+    box-shadow: var(--ShadowGlass);
+}
+
+a {
+    color: var(--AccentPrimary);
+    text-decoration: none;
+    transition: color 0.16s var(--EaseSmooth);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+code {
+    font-family: var(--FontMono);
+    font-size: 0.84em;
+    background-color: rgba(110, 118, 129, 0.18);
+    color: var(--TextPrimary);
+    padding: 2px 5px;
+    border-radius: var(--RadiusXs);
+    border: 1px solid var(--BorderMuted);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+button,
+input {
+    font-family: var(--FontBody);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--AccentPrimary);
+    outline-offset: 2px;
+}
+
+.FloatingTopbar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 40;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 0 10px 0 20px;
-    background-color: rgba(21, 27, 35, 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    gap: 8px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 7px 14px 7px 12px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(230, 237, 243, 0.05) 0%,
+            rgba(230, 237, 243, 0.01) 48%,
+            rgba(1, 4, 9, 0.28) 50%,
+            rgba(13, 17, 23, 0.14) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(22, 27, 34, 0.88) 0%,
+            rgba(13, 17, 23, 0.84) 100%
+        );
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
     border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusFull);
-    box-shadow: var(--ShadowFloating);
-    transition:
-        top var(--TransitionBase),
-        box-shadow var(--TransitionBase);
+    border-top-color: var(--GlassRim);
+    clip-path: polygon(
+        0 0,
+        calc(100% - 14px) 0,
+        100% 14px,
+        100% 100%,
+        14px 100%,
+        0 calc(100% - 14px)
+    );
+    box-shadow: var(--ShadowFloat);
+    overflow: hidden;
+    transition: border-color 0.2s var(--EaseSmooth);
 }
 
-.FloatingNavbar.NavigationHidden {
-    top: -90px;
+.FloatingTopbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(
+        225deg,
+        rgba(230, 237, 243, 0.02) 46%,
+        rgba(230, 237, 243, 0.16) 50%,
+        rgba(22, 27, 34, 0.94) 100%
+    );
+    border-left: 1px solid rgba(230, 237, 243, 0.16);
+    border-bottom: 1px solid rgba(230, 237, 243, 0.16);
+    pointer-events: none;
+    z-index: 2;
 }
 
-.NavigationBrand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--FontDisplay);
-    font-weight: 700;
-    font-size: 22px;
-    letter-spacing: 0.03em;
-    color: var(--TextPrimary);
-    white-space: nowrap;
+.FloatingTopbar.Scrolled {
+    border-color: var(--BorderStrong);
 }
 
-.NavigationBrand i {
-    color: var(--AccentPrimary);
-    font-size: 18px;
+.ScrollProgressTrack {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: rgba(48, 54, 61, 0.4);
+    pointer-events: none;
 }
 
-.NavigationLinks {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+.ScrollProgressBar {
+    width: 100%;
+    height: 100%;
+    background: var(--GradientNav);
+    transform-origin: left center;
+    transform: scaleX(0);
 }
 
-.NavigationLink {
-    position: relative;
-    padding: 8px 14px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--TextSecondary);
-    border-radius: var(--RadiusFull);
-    transition:
-        color var(--TransitionFast),
-        background-color var(--TransitionFast);
-    white-space: nowrap;
-}
-
-.NavigationLink:hover {
-    color: var(--TextPrimary);
-    background-color: var(--BackgroundElevated);
-}
-
-.NavigationLink.NavigationLinkActive {
-    color: var(--BackgroundPrimary);
-    background-color: var(--AccentPrimary);
-}
-
-.NavigationActions {
+.FloatingTopbarLeft,
+.FloatingTopbarRight {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
 }
 
-.NavigationIconButton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--RadiusFull);
-    border: 1px solid var(--BorderDefault);
-    color: var(--TextPrimary);
-    background-color: var(--BackgroundTertiary);
-    transition:
-        border-color var(--TransitionFast),
-        transform var(--TransitionFast);
+.TopbarDivider {
+    width: 1px;
+    height: 18px;
+    background-color: var(--BorderDefault);
     flex-shrink: 0;
 }
 
-.NavigationIconButton:hover {
-    border-color: var(--AccentPrimary);
-    transform: translateY(-1px);
-}
-
-.NavigationMenuToggle {
-    display: none;
-}
-
-.FloatingMenuPanel {
-    position: fixed;
-    top: 92px;
-    right: 16px;
-    z-index: 499;
-    width: min(calc(100% - 32px), 320px);
-    background-color: var(--BackgroundSecondary);
+.ActiveSectionBadge {
+    font-family: var(--FontMono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--TextSecondary);
+    background-color: var(--BgInset);
     border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusLarge);
-    box-shadow: var(--ShadowFloating);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    padding: 3px 8px;
+    border-radius: var(--RadiusXs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition:
+        opacity 0.18s var(--EaseSmooth),
+        transform 0.18s var(--EaseSpring);
+}
+
+.ActiveSectionBadge.Swapping {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+.FloatingControlBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 12px;
+    flex-shrink: 0;
+    background-color: #1c2128;
+    color: var(--TextPrimary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusSm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.16s var(--EaseSmooth),
+        border-color 0.16s var(--EaseSmooth),
+        transform 0.16s var(--EaseSpring);
+}
+
+.FloatingControlBtn:hover {
+    background-color: #262c36;
+    border-color: var(--BorderStrong);
+}
+
+.FloatingControlBtn:active {
+    transform: scale(0.96);
+}
+
+.BrandMark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px;
+    min-width: 0;
+    color: var(--TextPrimary);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.BrandMark:hover {
+    text-decoration: none;
+}
+
+.BrandGlyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background-color: var(--BgInset);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusXs);
+    color: var(--TextPrimary);
+    font-size: 11px;
+    transition:
+        border-color 0.18s var(--EaseSmooth),
+        color 0.18s var(--EaseSmooth);
+}
+
+.BrandMark:hover .BrandGlyph {
+    border-color: var(--AccentPrimary);
+    color: var(--AccentPrimary);
+}
+
+.BrandText {
+    font-family: var(--FontDisplay);
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--TextPrimary);
+    white-space: nowrap;
+}
+
+.FloatingSearchBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 34px;
+    padding: 0 8px 0 12px;
+    min-width: 0;
+    background-color: var(--BgInset);
+    color: var(--TextMuted);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusSm);
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        border-color 0.16s var(--EaseSmooth),
+        color 0.16s var(--EaseSmooth);
+}
+
+.FloatingSearchBtn:hover {
+    border-color: var(--BorderStrong);
+    color: var(--TextPrimary);
+}
+
+.FloatingSearchBtn kbd {
+    font-family: var(--FontMono);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    background-color: var(--BgSurface);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusXs);
+    color: var(--TextMuted);
+    white-space: nowrap;
+}
+
+.FloatingIconLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--TextSecondary);
+    border: none;
+    font-size: 16px;
+    text-decoration: none;
+    transition:
+        color 0.16s var(--EaseSmooth),
+        transform 0.2s var(--EaseSpring);
+}
+
+.FloatingIconLink:hover {
+    color: var(--AccentPrimary);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.SidebarBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 48;
+    background-color: rgba(1, 4, 9, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-12px);
+    pointer-events: none;
     transition:
-        opacity var(--TransitionBase),
-        transform var(--TransitionBase),
-        visibility var(--TransitionBase);
+        opacity 0.24s var(--EaseSmooth),
+        visibility 0.24s var(--EaseSmooth);
 }
 
-.FloatingMenuPanel.FloatingMenuPanelOpen {
+.SidebarBackdrop.Visible {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
-}
-
-.FloatingMenuPanel .NavigationLink {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: var(--RadiusMedium);
+    pointer-events: auto;
 }
 
 .FloatingSidebar {
     position: fixed;
-    right: 24px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 400;
+    top: 72px;
+    left: 12px;
+    bottom: 12px;
+    z-index: 50;
+    width: 276px;
+    max-width: calc(100vw - 24px);
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 10px 6px;
-    background-color: rgba(21, 27, 35, 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background:
+        linear-gradient(
+            140deg,
+            rgba(230, 237, 243, 0.05) 0%,
+            rgba(230, 237, 243, 0.012) 49%,
+            rgba(1, 4, 9, 0.32) 50%,
+            rgba(13, 17, 23, 0.14) 100%
+        ),
+        linear-gradient(
+            170deg,
+            rgba(22, 27, 34, 0.95) 0%,
+            rgba(13, 17, 23, 0.93) 100%
+        );
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
     border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusFull);
-    box-shadow: var(--ShadowFloating);
+    border-top-color: var(--GlassRim);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    box-shadow: var(--ShadowFloat);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-24px, 0, 0) scale(0.97);
+    transition:
+        transform 0.34s var(--EaseSpring),
+        opacity 0.22s var(--EaseSmooth);
+    overflow: hidden;
 }
 
-.SidebarLink {
+.FloatingSidebar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(
+        225deg,
+        rgba(230, 237, 243, 0.02) 45%,
+        rgba(230, 237, 243, 0.18) 50%,
+        rgba(22, 27, 34, 0.96) 100%
+    );
+    border-left: 1px solid rgba(230, 237, 243, 0.18);
+    border-bottom: 1px solid rgba(230, 237, 243, 0.18);
+    box-shadow: -3px 3px 8px rgba(1, 4, 9, 0.5);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.FloatingSidebar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    background: var(--GradientRainbow);
+    background-size: 300% 300%;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.28s var(--EaseSmooth);
+    animation: RainbowBorderFlow 4s linear infinite;
+}
+
+.FloatingSidebar:hover::after {
+    opacity: 0.75;
+}
+
+.FloatingSidebar.Open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.FloatingSidebar .NavLink,
+.FloatingSidebar .NavFilterBtn {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition:
+        background-color 0.14s var(--EaseSmooth),
+        color 0.14s var(--EaseSmooth),
+        border-color 0.14s var(--EaseSmooth),
+        opacity 0.24s var(--EaseSmooth),
+        transform 0.3s var(--EaseSpring);
+}
+
+.FloatingSidebar.Open .NavLink,
+.FloatingSidebar.Open .NavFilterBtn {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.FloatingSidebar.Open .NavGroup:nth-child(1) .NavLink:nth-child(2) {
+    transition-delay: 0.02s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(1) .NavLink:nth-child(3) {
+    transition-delay: 0.05s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(1) .NavLink:nth-child(4) {
+    transition-delay: 0.08s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(1) .NavLink:nth-child(5) {
+    transition-delay: 0.11s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(2) .NavFilterBtn:nth-child(2) {
+    transition-delay: 0.06s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(2) .NavFilterBtn:nth-child(3) {
+    transition-delay: 0.09s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(2) .NavFilterBtn:nth-child(4) {
+    transition-delay: 0.12s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(2) .NavFilterBtn:nth-child(5) {
+    transition-delay: 0.15s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(2) .NavFilterBtn:nth-child(6) {
+    transition-delay: 0.18s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(2) .NavFilterBtn:nth-child(7) {
+    transition-delay: 0.21s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(2) .NavFilterBtn:nth-child(8) {
+    transition-delay: 0.24s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(3) .NavLink:nth-child(2) {
+    transition-delay: 0.14s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(3) .NavLink:nth-child(3) {
+    transition-delay: 0.17s;
+}
+.FloatingSidebar.Open .NavGroup:nth-child(3) .NavLink:nth-child(4) {
+    transition-delay: 0.2s;
+}
+
+.SidebarHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background-color: rgba(1, 4, 9, 0.45);
+    border-bottom: 1px solid var(--BorderMuted);
+}
+
+.SidebarTitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--TextMuted);
+}
+
+.SidebarCloseBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background-color: transparent;
+    color: var(--TextMuted);
+    border: 1px solid var(--BorderMuted);
+    border-radius: var(--RadiusXs);
+    cursor: pointer;
+    transition:
+        background-color 0.14s var(--EaseSmooth),
+        color 0.14s var(--EaseSmooth),
+        transform 0.22s var(--EaseSpring);
+}
+
+.SidebarCloseBtn:hover {
+    background-color: var(--BgHover);
+    color: var(--TextPrimary);
+    transform: rotate(90deg);
+}
+
+.SidebarNav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    overscroll-behavior: contain;
+}
+
+.NavGroup {
+    margin-bottom: 16px;
+}
+
+.NavGroup:last-child {
+    margin-bottom: 0;
+}
+
+.NavGroupLabel {
+    padding: 4px 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--TextMuted);
+}
+
+.NavLink,
+.NavFilterBtn {
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: var(--RadiusFull);
-    color: var(--TextMuted);
-    font-size: 15px;
-    transition:
-        color var(--TransitionFast),
-        background-color var(--TransitionFast);
-}
-
-.SidebarLink:hover,
-.SidebarLink.SidebarLinkActive {
-    color: var(--BackgroundPrimary);
-    background-color: var(--AccentPrimary);
-}
-
-.SidebarLink::after {
-    content: attr(data-label);
-    position: absolute;
-    right: calc(100% + 12px);
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: var(--BackgroundTertiary);
-    border: 1px solid var(--BorderDefault);
-    color: var(--TextPrimary);
-    font-size: 12px;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 12px 8px 10px;
+    margin-top: 3px;
+    background-color: transparent;
+    color: var(--TextSecondary);
+    border: 1px solid transparent;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+    font-size: 13px;
     font-weight: 500;
-    padding: 6px 10px;
-    border-radius: var(--RadiusSmall);
-    white-space: nowrap;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.NavLink::after,
+.NavFilterBtn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+    background: var(--GradientRainbow);
+    background-size: 300% 300%;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
     opacity: 0;
-    visibility: hidden;
-    transition:
-        opacity var(--TransitionFast),
-        visibility var(--TransitionFast);
     pointer-events: none;
+    transition: opacity 0.24s var(--EaseSmooth);
+    animation: RainbowBorderFlow 3.4s linear infinite;
 }
 
-.SidebarLink:hover::after {
+.NavLink i,
+.NavFilterBtn i {
+    width: 16px;
+    text-align: center;
+    color: var(--TextMuted);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.NavLink:hover,
+.NavFilterBtn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--TextPrimary);
+    text-decoration: none;
+}
+
+.NavLink:hover::after,
+.NavFilterBtn:hover::after,
+.NavLink.Active::after,
+.NavFilterBtn.Active::after {
     opacity: 1;
-    visibility: visible;
 }
 
-.ScrollTopButton {
-    position: fixed;
-    bottom: 28px;
-    right: 24px;
-    z-index: 450;
-    width: 46px;
-    height: 46px;
+.NavLink.Active,
+.NavFilterBtn.Active {
+    background: linear-gradient(
+        135deg,
+        rgba(230, 237, 243, 0.06) 0%,
+        rgba(13, 17, 23, 0.5) 100%
+    );
+    color: var(--TextPrimary);
+    border-color: transparent;
+}
+
+.NavLink.Active i,
+.NavFilterBtn.Active i {
+    color: var(--AccentPrimary);
+}
+
+.NavCount {
+    margin-left: auto;
+    font-family: var(--FontMono);
+    font-size: 11px;
+    padding: 1px 6px;
+    background-color: var(--BgInset);
+    border: 1px solid var(--BorderMuted);
+    border-radius: var(--RadiusXs);
+    color: var(--TextMuted);
+    flex-shrink: 0;
+}
+
+.SidebarFooter {
     display: flex;
     align-items: center;
-    justify-content: center;
-    border-radius: var(--RadiusFull);
-    background-color: var(--AccentPrimary);
-    color: var(--BackgroundTertiary);
-    font-size: 16px;
-    box-shadow: var(--ShadowFloating);
+    justify-content: flex-end;
+    padding: 10px 14px;
+    border-top: 1px solid var(--BorderMuted);
+    background-color: rgba(1, 4, 9, 0.45);
+}
+
+.SidebarPct {
+    font-family: var(--FontMono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--AccentPrimary);
+}
+
+.DocContainer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px 36px;
+    min-width: 0;
+}
+
+.RevealItem {
     opacity: 0;
-    visibility: hidden;
     transform: translateY(16px);
+    animation: HeroRise 0.62s var(--EaseSpring) forwards;
+    animation-delay: var(--Delay, 0ms);
+}
+
+@keyframes HeroRise {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.RevealBlock {
+    opacity: 0;
     transition:
-        opacity var(--TransitionBase),
-        transform var(--TransitionBase),
-        visibility var(--TransitionBase);
+        opacity 0.62s var(--EaseSpring),
+        transform 0.68s var(--EaseSpring);
 }
 
-.ScrollTopButton.ScrollTopButtonVisible {
+.RevealBlock[data-reveal="up"] {
+    transform: translateY(28px);
+}
+
+.RevealBlock[data-reveal="scale"] {
+    transform: scale(0.97) translateY(16px);
+}
+
+.RevealBlock.InView {
     opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+    transform: none;
 }
 
-.ScrollTopButton:hover {
-    background-color: var(--AccentPrimaryHover);
+.RevealChild {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 0.52s var(--EaseSpring),
+        transform 0.6s var(--EaseSpring);
+    transition-delay: var(--Delay, 0ms);
 }
 
-main {
-    padding-top: 150px;
+.RevealChild[data-reveal="left"] {
+    transform: translateX(-18px);
+}
+
+.RevealBlock.InView .RevealChild {
+    opacity: 1;
+    transform: none;
 }
 
 .HeroSection {
     position: relative;
-    padding-bottom: 72px;
+    padding: 36px 32px 28px;
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+    margin: 86px 0 0;
+    min-height: calc(100vh - 110px);
+    min-height: calc(100svh - 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
 }
 
-.HeroBadgeRow {
+.HeroSection::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(
+        225deg,
+        rgba(230, 237, 243, 0.02) 45%,
+        rgba(230, 237, 243, 0.16) 50%,
+        rgba(22, 27, 34, 0.94) 100%
+    );
+    border-left: 1px solid rgba(230, 237, 243, 0.16);
+    border-bottom: 1px solid rgba(230, 237, 243, 0.16);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.HeroGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(260px, 0.88fr);
+    gap: 28px;
+    align-items: center;
+    will-change: transform, opacity;
+}
+
+.HeroMain {
+    min-width: 0;
+}
+
+.RepoMetaRow {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 28px;
+    gap: 8px;
+    margin-bottom: 16px;
 }
 
-.HeroBadge {
+.RepoBadge {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 13px;
+    gap: 6px;
+    max-width: 100%;
+    padding: 3px 9px;
     font-family: var(--FontMono);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--TextSecondary);
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusFull);
-}
-
-.HeroBadge i {
-    color: var(--AccentSuccess);
     font-size: 11px;
+    font-weight: 600;
+    color: var(--TextSecondary);
+    background-color: var(--BgInset);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusXs);
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
-.HeroTitle {
+.RepoBadge i {
+    color: var(--TextMuted);
+}
+
+.HeroDisplayTitle {
+    margin: 0 0 12px;
     font-family: var(--FontDisplay);
     font-weight: 900;
-    font-size: clamp(56px, 11vw, 132px);
-    line-height: 0.92;
-    letter-spacing: 0.01em;
+    font-size: clamp(38px, 7.6vw, 76px);
+    line-height: 0.96;
+    letter-spacing: 0.05em;
     color: var(--TextPrimary);
-    margin-bottom: 24px;
+    overflow-wrap: anywhere;
 }
 
-.HeroTitle span {
-    color: var(--AccentPrimary);
-}
-
-.HeroSubtitle {
-    font-size: clamp(17px, 2vw, 21px);
+.HeroLead {
+    margin: 0 0 22px;
+    max-width: 58ch;
+    font-size: clamp(14.5px, 1.7vw, 16px);
     color: var(--TextSecondary);
-    max-width: 640px;
-    margin-bottom: 36px;
-}
-
-.HeroSubtitle strong {
-    color: var(--TextPrimary);
-    font-weight: 600;
 }
 
 .HeroActions {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 56px;
+    gap: 10px;
+    margin-bottom: 16px;
 }
 
-.ButtonPrimary,
-.ButtonSecondary {
+.BtnPrimary,
+.BtnSecondary {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 14px 24px;
-    font-size: 15px;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: var(--RadiusSm);
+    font-size: 13px;
     font-weight: 600;
-    border-radius: var(--RadiusMedium);
-    transition:
-        transform var(--TransitionFast),
-        border-color var(--TransitionFast),
-        background-color var(--TransitionFast);
+    cursor: pointer;
+    text-decoration: none;
     border: 1px solid transparent;
+    white-space: nowrap;
+    transition:
+        background-color 0.16s var(--EaseSmooth),
+        border-color 0.16s var(--EaseSmooth),
+        transform 0.18s var(--EaseSpring);
 }
 
-.ButtonPrimary {
-    background-color: var(--AccentPrimary);
-    color: var(--BackgroundTertiary);
+.BtnPrimary:active,
+.BtnSecondary:active {
+    transform: scale(0.97);
 }
 
-.ButtonPrimary:hover {
-    background-color: var(--AccentPrimaryHover);
-    transform: translateY(-2px);
+.BtnPrimary {
+    background-color: var(--AccentSolid);
+    border-color: rgba(230, 237, 243, 0.14);
+    color: #ffffff;
 }
 
-.ButtonSecondary {
-    background-color: var(--BackgroundSecondary);
+.BtnPrimary:hover {
+    background-color: var(--AccentSolidHover);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.BtnSecondary {
+    background-color: #1c2128;
     border-color: var(--BorderDefault);
     color: var(--TextPrimary);
 }
 
-.ButtonSecondary:hover {
-    border-color: var(--AccentPrimary);
-    transform: translateY(-2px);
+.BtnSecondary:hover {
+    background-color: #262c36;
+    border-color: var(--BorderStrong);
+    transform: translateY(-1px);
+    text-decoration: none;
 }
 
-.HeroTerminal {
-    background-color: var(--BackgroundTertiary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusLarge);
-    overflow: hidden;
-    max-width: 720px;
-    box-shadow: var(--ShadowCard);
-}
-
-.TerminalHeader {
-    display: flex;
+.HeroCommandBar {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
-    background-color: var(--BackgroundSecondary);
-    border-bottom: 1px solid var(--BorderDefault);
+    gap: 10px;
+    max-width: 100%;
+    padding: 6px 8px 6px 12px;
+    background-color: var(--BgInset);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusSm);
 }
 
-.TerminalDot {
-    width: 11px;
-    height: 11px;
-    border-radius: var(--RadiusFull);
-    background-color: var(--BorderDefault);
-}
-
-.TerminalTitle {
-    margin-left: 8px;
+.PromptSymbol {
     font-family: var(--FontMono);
     font-size: 12px;
-    color: var(--TextMuted);
+    font-weight: 700;
+    color: var(--AccentPrimary);
+    user-select: none;
+    flex-shrink: 0;
 }
 
-.TerminalBody {
-    padding: 20px 22px;
-    font-family: var(--FontMono);
-    font-size: 14px;
-    line-height: 1.9;
+.HeroCommandBar code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 12.5px;
     color: var(--TextPrimary);
     overflow-x: auto;
+    white-space: nowrap;
 }
 
-.TerminalPrompt {
-    color: var(--AccentSuccess);
-}
-
-.TerminalComment {
+.InlineCopyBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    background-color: var(--BgSurface);
     color: var(--TextMuted);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusXs);
+    cursor: pointer;
+    transition:
+        color 0.14s var(--EaseSmooth),
+        border-color 0.14s var(--EaseSmooth),
+        background-color 0.14s var(--EaseSmooth);
 }
 
-.StatsSection {
-    padding: 48px 0;
-    border-top: 1px solid var(--BorderMuted);
-    border-bottom: 1px solid var(--BorderMuted);
+.InlineCopyBtn:hover {
+    color: var(--TextPrimary);
+    border-color: var(--BorderStrong);
+    background-color: var(--BgHover);
+}
+
+.InlineCopyBtn.Copied {
+    color: var(--AccentPrimary);
+    border-color: var(--AccentBorder);
 }
 
 .StatsGrid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background-color: var(--BorderMuted);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusMd);
+    background-color: rgba(1, 4, 9, 0.52);
+    overflow: hidden;
+    min-width: 0;
 }
 
-.StatCard {
-    background-color: var(--BackgroundPrimary);
-    padding: 20px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+.StatCell {
+    padding: 18px 16px;
+    border-right: 1px solid var(--BorderMuted);
+    border-bottom: 1px solid var(--BorderMuted);
+    background: linear-gradient(
+        135deg,
+        rgba(230, 237, 243, 0.03) 0%,
+        rgba(230, 237, 243, 0.008) 49%,
+        rgba(1, 4, 9, 0.24) 50%,
+        rgba(13, 17, 23, 0.1) 100%
+    );
+    transition: background-color 0.18s var(--EaseSmooth);
+}
+
+.StatCell:nth-child(even) {
+    border-right: none;
+}
+
+.StatCell:nth-last-child(-n + 2) {
+    border-bottom: none;
+}
+
+.StatCell:hover {
+    background-color: rgba(255, 255, 255, 0.03);
 }
 
 .StatValue {
     font-family: var(--FontDisplay);
     font-weight: 800;
-    font-size: 38px;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.05;
     color: var(--TextPrimary);
+    font-variant-numeric: tabular-nums;
 }
 
 .StatLabel {
+    margin-top: 6px;
+    font-family: var(--FontMono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--TextMuted);
+}
+
+.DomainMatrix {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--BorderMuted);
+}
+
+.DomainTile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 13px 12px 12px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(230, 237, 243, 0.045) 0%,
+            rgba(230, 237, 243, 0.015) 48%,
+            rgba(1, 4, 9, 0.28) 50%,
+            rgba(13, 17, 23, 0.14) 100%
+        ),
+        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    border: 1px solid var(--BorderDefault);
+    border-top-color: var(--GlassRim);
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+    color: var(--TextSecondary);
+    cursor: pointer;
+    min-width: 0;
+    overflow: hidden;
+    transition:
+        transform 0.22s var(--EaseSpring),
+        border-color 0.18s var(--EaseSmooth),
+        background-color 0.18s var(--EaseSmooth);
+}
+
+.DomainTile::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 11px;
+    height: 11px;
+    background: linear-gradient(
+        225deg,
+        rgba(230, 237, 243, 0.02) 46%,
+        rgba(230, 237, 243, 0.14) 50%,
+        rgba(22, 27, 34, 0.92) 100%
+    );
+    border-left: 1px solid rgba(230, 237, 243, 0.14);
+    border-bottom: 1px solid rgba(230, 237, 243, 0.14);
+    pointer-events: none;
+    z-index: 3;
+    transition:
+        background 0.18s var(--EaseSmooth),
+        border-color 0.18s var(--EaseSmooth);
+}
+
+.DomainTile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+    background: var(--GradientRainbow);
+    background-size: 300% 300%;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.25s var(--EaseSmooth);
+    animation: RainbowBorderFlow 3.2s linear infinite;
+}
+
+.DomainTile i {
+    color: var(--TextPrimary);
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.DomainTile span {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.DomainTile strong {
+    font-family: var(--FontMono);
+    font-size: 11px;
+    color: var(--TextMuted);
+}
+
+.DomainTile:hover,
+.DomainTile.Active {
+    transform: translateY(-3px);
+    border-color: transparent;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(88, 166, 255, 0.08) 0%,
+            rgba(230, 237, 243, 0.02) 48%,
+            rgba(1, 4, 9, 0.24) 50%,
+            rgba(13, 17, 23, 0.12) 100%
+        ),
+        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
+    color: var(--TextPrimary);
+}
+
+.DomainTile:hover::after,
+.DomainTile.Active::after {
+    opacity: 1;
+}
+
+.DomainTile:hover::before {
+    border-left-color: var(--AccentBorder);
+    border-bottom-color: var(--AccentBorder);
+    background: linear-gradient(
+        225deg,
+        rgba(88, 166, 255, 0.04) 46%,
+        rgba(88, 166, 255, 0.24) 50%,
+        rgba(13, 17, 23, 0.94) 100%
+    );
+}
+
+.DomainTile:hover i {
+    color: var(--AccentPrimary);
+}
+
+.SplitIntroGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 48px;
+    align-items: stretch;
+    min-width: 0;
+}
+
+.SplitIntroGrid .DocSection {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.SplitIntroGrid .Panel,
+.SplitIntroGrid .TabPanel.Active,
+.SplitIntroGrid .CodeBlock {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.DocSection {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 92px 0 40px;
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+#ToolsCatalog {
+    justify-content: flex-start;
+    padding-top: 96px;
+}
+
+#ResponsibleUse {
+    min-height: calc(100vh - 96px);
+    min-height: calc(100svh - 96px);
+}
+
+.SectionHeader {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--BorderMuted);
+    min-width: 0;
+}
+
+.SectionHeaderBody {
+    min-width: 0;
+    flex: 1;
+}
+
+.SectionIndex {
+    font-family: var(--FontDisplay);
+    font-weight: 900;
+    font-size: 25px;
+    line-height: 1;
+    color: var(--AccentPrimary);
+    min-width: 36px;
+    flex-shrink: 0;
+}
+
+.SectionTitle {
+    margin: 0;
+    font-size: clamp(19px, 2.4vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--TextPrimary);
+}
+
+.SectionSubtitle {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--TextMuted);
+    overflow-wrap: anywhere;
+}
+
+.Panel {
+    border-radius: var(--RadiusMd);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.PanelPad {
+    padding: 20px;
+}
+
+.PanelHeading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--TextPrimary);
+}
+
+.PanelHeading i {
+    color: var(--AccentPrimary);
     font-size: 13px;
+}
+
+.TabBar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background-color: rgba(1, 4, 9, 0.5);
+    border-bottom: 1px solid var(--BorderMuted);
+    -webkit-overflow-scrolling: touch;
+}
+
+.TabBar::-webkit-scrollbar {
+    display: none;
+}
+
+.TabBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    background-color: transparent;
+    color: var(--TextMuted);
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        color 0.16s var(--EaseSmooth),
+        background-color 0.16s var(--EaseSmooth),
+        border-color 0.18s var(--EaseSmooth);
+}
+
+.TabBtn:hover {
+    color: var(--TextPrimary);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.TabBtn.Active {
+    color: var(--TextPrimary);
+    background-color: rgba(255, 255, 255, 0.04);
+    border-bottom-color: var(--AccentPrimary);
+}
+
+.TabPanel {
+    display: none;
+    padding: 16px;
+}
+
+.TabPanel.Active {
+    display: block;
+    animation: PanelFade 0.28s var(--EaseSpring);
+}
+
+@keyframes PanelFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.CodeBlock {
+    background-color: var(--BgInset);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusSm);
+    overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.CodeHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--BorderMuted);
+}
+
+.CodeLang {
+    font-family: var(--FontMono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--TextMuted);
+}
+
+.CopyBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    flex-shrink: 0;
+    background-color: #1c2128;
+    color: var(--TextSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusXs);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.14s var(--EaseSmooth),
+        color 0.14s var(--EaseSmooth),
+        border-color 0.14s var(--EaseSmooth);
+}
+
+.CopyBtn:hover {
+    background-color: #262c36;
+    color: var(--TextPrimary);
+    border-color: var(--BorderStrong);
+}
+
+.CopyBtn.Copied {
+    color: var(--AccentPrimary);
+    border-color: var(--AccentBorder);
+}
+
+.CodeBlock pre {
+    margin: 0;
+    padding: 14px;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.CodeBlock pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--TextPrimary);
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.FilterShell {
+    padding: 14px;
+    border-radius: var(--RadiusMd);
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.FilterToolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.SearchBox {
+    position: relative;
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.SearchBox > i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--TextMuted);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.SearchBox input {
+    width: 100%;
+    height: 38px;
+    padding: 0 36px;
+    background-color: var(--BgInset);
+    color: var(--TextPrimary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusSm);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.16s var(--EaseSmooth);
+}
+
+.SearchBox input:focus {
+    border-color: var(--AccentPrimary);
+}
+
+.ClearSearchBtn {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--TextMuted);
+    border: none;
+    border-radius: var(--RadiusXs);
+    cursor: pointer;
+}
+
+.ClearSearchBtn:hover {
+    color: var(--TextPrimary);
+    background-color: var(--BgHover);
+}
+
+.DepToggleGroup {
+    display: inline-flex;
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusSm);
+    overflow: hidden;
+    background-color: var(--BgInset);
+    flex-shrink: 0;
+}
+
+.DepFilterBtn {
+    height: 36px;
+    padding: 0 13px;
+    background-color: transparent;
+    color: var(--TextMuted);
+    border: none;
+    border-right: 1px solid var(--BorderMuted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        color 0.16s var(--EaseSmooth),
+        background-color 0.16s var(--EaseSmooth);
+}
+
+.DepFilterBtn:last-child {
+    border-right: none;
+}
+
+.DepFilterBtn:hover {
+    color: var(--TextPrimary);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.DepFilterBtn.Active {
+    color: var(--TextPrimary);
+    background-color: #1c2128;
+}
+
+.CategoryChips {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.CategoryChips::-webkit-scrollbar {
+    display: none;
+}
+
+.ChipBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    background-color: var(--BgInset);
+    color: var(--TextSecondary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusXs);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.16s var(--EaseSmooth),
+        border-color 0.16s var(--EaseSmooth),
+        color 0.16s var(--EaseSmooth);
+}
+
+.ChipBtn i {
+    font-size: 11px;
+    color: var(--TextMuted);
+}
+
+.ChipBtn:hover {
+    background-color: #1c2128;
+    color: var(--TextPrimary);
+    border-color: var(--BorderStrong);
+}
+
+.ChipBtn.Active {
+    background-color: var(--AccentSoft);
+    border-color: var(--AccentPrimary);
+    color: var(--TextPrimary);
+}
+
+.ChipBtn.Active i {
+    color: var(--AccentPrimary);
+}
+
+.ChipCount {
+    font-family: var(--FontMono);
+    font-size: 11px;
+    color: var(--TextMuted);
+}
+
+.ResultMeta {
+    margin: 0 2px 12px;
+    font-family: var(--FontMono);
+    font-size: 12px;
+    color: var(--TextMuted);
+}
+
+.ToolsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+}
+
+.ToolCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    padding: 19px 18px 15px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(230, 237, 243, 0.05) 0%,
+            rgba(230, 237, 243, 0.014) 49.4%,
+            rgba(1, 4, 9, 0.3) 50%,
+            rgba(13, 17, 23, 0.12) 100%
+        ),
+        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--BorderDefault);
+    border-top-color: var(--GlassRim);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(230, 237, 243, 0.06),
+        0 8px 24px rgba(1, 4, 9, 0.42);
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: CardEnter 0.38s var(--EaseSpring) forwards;
+    transition:
+        border-color 0.2s var(--EaseSmooth),
+        background-color 0.2s var(--EaseSmooth),
+        transform 0.24s var(--EaseSpring);
+}
+
+.ToolCard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(
+        225deg,
+        rgba(230, 237, 243, 0.02) 45%,
+        rgba(230, 237, 243, 0.16) 50%,
+        rgba(22, 27, 34, 0.94) 100%
+    );
+    border-left: 1px solid rgba(230, 237, 243, 0.16);
+    border-bottom: 1px solid rgba(230, 237, 243, 0.16);
+    box-shadow: -3px 3px 8px rgba(1, 4, 9, 0.45);
+    pointer-events: none;
+    z-index: 3;
+    transition:
+        border-color 0.2s var(--EaseSmooth),
+        background 0.2s var(--EaseSmooth);
+}
+
+.ToolCard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+    background: var(--GradientRainbow);
+    background-size: 300% 300%;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.28s var(--EaseSmooth);
+    animation: RainbowBorderFlow 3.2s linear infinite;
+}
+
+.ToolCard > * {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes CardEnter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ToolCard:hover,
+.ToolCard:focus-visible {
+    border-color: transparent;
+    transform: translateY(-3px);
+}
+
+.ToolCard:hover::before,
+.ToolCard:focus-visible::before {
+    border-left-color: rgba(230, 237, 243, 0.35);
+    border-bottom-color: rgba(230, 237, 243, 0.35);
+    background: linear-gradient(
+        225deg,
+        rgba(255, 255, 255, 0.04) 45%,
+        rgba(188, 140, 255, 0.35) 50%,
+        rgba(13, 17, 23, 0.94) 100%
+    );
+}
+
+.ToolCard:hover::after,
+.ToolCard:focus-visible::after {
+    opacity: 1;
+}
+
+.ToolCard:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.ToolCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.CatTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    font-family: var(--FontMono);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--AccentPrimary);
+    background: transparent;
+    border: none;
+}
+
+.CatTag i {
+    font-size: 13px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.ReqTag {
+    font-family: var(--FontMono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: var(--RadiusXs);
+    border: 1px solid var(--BorderDefault);
+    background-color: var(--BgInset);
+    color: var(--TextMuted);
+}
+
+.ReqTag.External {
+    color: var(--TextPrimary);
+    border-color: var(--BorderStrong);
+}
+
+.ToolName {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--TextPrimary);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.ToolDesc {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--TextMuted);
+    flex: 1;
+}
+
+.ToolFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--BorderMuted);
+    font-family: var(--FontMono);
+    font-size: 11px;
+    min-width: 0;
+}
+
+.ToolPath {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--TextMuted);
+}
+
+.ToolActionHint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--TextPrimary);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.ToolActionHint i {
+    color: var(--AccentPrimary);
+    transition: transform 0.2s var(--EaseSpring);
+}
+
+.ToolCard:hover .ToolActionHint i {
+    transform: translateX(4px);
+}
+
+.EmptyState {
+    padding: 44px 20px;
+    text-align: center;
+    border-radius: var(--RadiusMd);
+    color: var(--TextMuted);
+    animation: PanelFade 0.28s var(--EaseSpring);
+}
+
+.EmptyState i {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: var(--TextSecondary);
+}
+
+.EmptyState p {
+    margin: 0 0 14px;
+}
+
+.StructureGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+}
+
+.InfoList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.InfoRow {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px 16px 16px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(230, 237, 243, 0.045) 0%,
+            rgba(230, 237, 243, 0.012) 49%,
+            rgba(1, 4, 9, 0.28) 50%,
+            rgba(13, 17, 23, 0.12) 100%
+        ),
+        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border: 1px solid var(--BorderDefault);
+    border-top-color: var(--GlassRim);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    min-width: 0;
+    overflow: hidden;
+    transition:
+        border-color 0.2s var(--EaseSmooth),
+        transform 0.22s var(--EaseSpring);
+}
+
+.InfoRow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(
+        225deg,
+        rgba(230, 237, 243, 0.02) 46%,
+        rgba(230, 237, 243, 0.15) 50%,
+        rgba(22, 27, 34, 0.92) 100%
+    );
+    border-left: 1px solid rgba(230, 237, 243, 0.14);
+    border-bottom: 1px solid rgba(230, 237, 243, 0.14);
+    pointer-events: none;
+    z-index: 3;
+    transition:
+        border-color 0.2s var(--EaseSmooth),
+        background 0.2s var(--EaseSmooth);
+}
+
+.InfoRow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    background: var(--GradientRainbow);
+    background-size: 300% 300%;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.28s var(--EaseSmooth);
+    animation: RainbowBorderFlow 3.4s linear infinite;
+}
+
+.InfoRow:hover {
+    border-color: transparent;
+    transform: translateX(4px);
+}
+
+.InfoRow:hover::after {
+    opacity: 1;
+}
+
+.InfoRow:hover::before {
+    border-left-color: var(--AccentBorder);
+    border-bottom-color: var(--AccentBorder);
+    background: linear-gradient(
+        225deg,
+        rgba(88, 166, 255, 0.04) 46%,
+        rgba(88, 166, 255, 0.24) 50%,
+        rgba(13, 17, 23, 0.94) 100%
+    );
+}
+
+.InfoRowBody {
+    min-width: 0;
+    flex: 1;
+}
+
+.InfoIcon {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--AccentPrimary);
+    font-size: 16px;
+    transition:
+        transform 0.2s var(--EaseSpring),
+        color 0.18s var(--EaseSmooth);
+}
+
+.InfoRow:hover .InfoIcon {
+    color: var(--TextPrimary);
+    transform: scale(1.1);
+}
+
+.InfoRow h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--TextPrimary);
+    overflow-wrap: anywhere;
+}
+
+.InfoRow p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--TextMuted);
+    overflow-wrap: anywhere;
+}
+
+.TwoColGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    min-width: 0;
+}
+
+.StepList,
+.RuleList {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--TextSecondary);
+    overflow-wrap: anywhere;
+}
+
+.StepList li,
+.RuleList li {
+    margin-bottom: 8px;
+}
+
+.StepList li:last-child,
+.RuleList li:last-child {
+    margin-bottom: 0;
+}
+
+.MtBlock {
+    margin-top: 14px;
+}
+
+.CalloutBox {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 22px 18px 20px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(230, 237, 243, 0.04) 0%,
+            rgba(230, 237, 243, 0.01) 49%,
+            rgba(1, 4, 9, 0.28) 50%,
+            rgba(13, 17, 23, 0.14) 100%
+        ),
+        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border: 1px solid var(--BorderDefault);
+    border-left: 3px solid var(--AccentPrimary);
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 14px),
+        calc(100% - 14px) 100%,
+        0 100%
+    );
+    min-width: 0;
+    overflow: hidden;
+}
+
+.CalloutBox::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(
+        315deg,
+        rgba(230, 237, 243, 0.02) 46%,
+        rgba(230, 237, 243, 0.15) 50%,
+        rgba(22, 27, 34, 0.92) 100%
+    );
+    border-left: 1px solid rgba(230, 237, 243, 0.14);
+    border-top: 1px solid rgba(230, 237, 243, 0.14);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.CalloutBox::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 14px),
+        calc(100% - 14px) 100%,
+        0 100%
+    );
+    background: var(--GradientRainbow);
+    background-size: 300% 300%;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.28s var(--EaseSmooth);
+    animation: RainbowBorderFlow 3.6s linear infinite;
+}
+
+.CalloutBox:hover::after {
+    opacity: 1;
+}
+
+.CalloutBody {
+    min-width: 0;
+    flex: 1;
+}
+
+.CalloutIcon {
+    color: var(--AccentPrimary);
+    font-size: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.CalloutTitle {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--TextPrimary);
+}
+
+.CalloutBox p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--TextSecondary);
+}
+
+.DocFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: var(--RadiusMd);
+    font-size: 13px;
+    color: var(--TextMuted);
+}
+
+.FooterLeft {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    min-width: 0;
+}
+
+.FooterBrand {
+    font-family: var(--FontDisplay);
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--TextPrimary);
+}
+
+.FooterLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.FooterLinks a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     color: var(--TextSecondary);
     font-weight: 500;
 }
 
-section {
-    padding: 96px 0;
-    scroll-margin-top: 110px;
+.FooterLinks a:hover {
+    color: var(--AccentPrimary);
 }
 
-.InstallationTabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
+.FloatingDock {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 35;
 }
 
-.InstallationTabButton {
-    padding: 10px 20px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--TextSecondary);
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusFull);
+.DockBtn {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    transition:
-        color var(--TransitionFast),
-        border-color var(--TransitionFast),
-        background-color var(--TransitionFast);
-}
-
-.InstallationTabButton:hover {
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: linear-gradient(
+        160deg,
+        rgba(22, 27, 34, 0.9) 0%,
+        rgba(13, 17, 23, 0.88) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     color: var(--TextPrimary);
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusSm);
+    box-shadow: var(--ShadowFloat);
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px) scale(0.9);
+    transition:
+        opacity 0.25s var(--EaseSmooth),
+        transform 0.3s var(--EaseSpring),
+        border-color 0.16s var(--EaseSmooth),
+        color 0.16s var(--EaseSmooth);
+}
+
+.DockBtn.Visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.DockBtn:hover {
     border-color: var(--AccentPrimary);
+    color: var(--AccentPrimary);
+    transform: translateY(-2px);
 }
 
-.InstallationTabButton.InstallationTabButtonActive {
-    color: var(--BackgroundPrimary);
-    background-color: var(--AccentPrimary);
-    border-color: var(--AccentPrimary);
+.DockProgressLine {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--GradientNav);
+    transform-origin: left center;
+    transform: scaleX(0);
 }
 
-.InstallationPanel {
-    display: none;
+.ToolModalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: rgba(1, 4, 9, 0.8);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.22s var(--EaseSmooth),
+        visibility 0.22s var(--EaseSmooth);
 }
 
-.InstallationPanel.InstallationPanelActive {
-    display: block;
+.ToolModalBackdrop.Open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
-.InstallationNote {
+.ToolModal {
+    position: relative;
+    width: 100%;
+    max-width: 740px;
+    max-height: calc(100dvh - 32px);
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+        165deg,
+        rgba(22, 27, 34, 0.96) 0%,
+        rgba(13, 17, 23, 0.94) 100%
+    );
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--BorderDefault);
+    border-top-color: var(--GlassRim);
+    border-radius: var(--RadiusLg);
+    box-shadow: var(--ShadowModal);
+    overflow: hidden;
+    transform: translateY(16px) scale(0.96);
+    opacity: 0;
+    transition:
+        transform 0.32s var(--EaseSpring),
+        opacity 0.2s var(--EaseSmooth);
+}
+
+.ToolModalBackdrop.Open .ToolModal {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.ModalAccentBar {
+    height: 2px;
+    width: 100%;
+    background: var(--GradientNav);
+}
+
+.ModalHeader {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    margin-top: 20px;
-    padding: 16px 18px;
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    border-left: 3px solid var(--AccentPrimary);
-    border-radius: var(--RadiusMedium);
-    color: var(--TextSecondary);
-    font-size: 14px;
-}
-
-.InstallationNote i {
-    color: var(--AccentPrimary);
-    margin-top: 2px;
-}
-
-.CodeBlock {
-    position: relative;
-    background-color: var(--BackgroundTertiary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusMedium);
-    margin-bottom: 18px;
-    overflow: hidden;
-}
-
-.CodeBlockHeader {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 9px 16px;
-    background-color: var(--BackgroundSecondary);
-    border-bottom: 1px solid var(--BorderDefault);
-    font-family: var(--FontMono);
-    font-size: 12px;
-    color: var(--TextMuted);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-}
-
-.CopyButton {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--TextSecondary);
-    padding: 4px 9px;
-    border-radius: var(--RadiusSmall);
-    transition:
-        color var(--TransitionFast),
-        background-color var(--TransitionFast);
-}
-
-.CopyButton:hover {
-    color: var(--TextPrimary);
-    background-color: var(--BackgroundElevated);
-}
-
-.CopyButton.CopyButtonCopied {
-    color: var(--AccentSuccess);
-}
-
-.CodeBlock pre {
-    padding: 18px 20px;
-    overflow-x: auto;
-    font-family: var(--FontMono);
-    font-size: 13.5px;
-    line-height: 1.8;
-    color: var(--TextPrimary);
-}
-
-.CodeBlock code {
-    font-family: var(--FontMono);
-}
-
-.TokenKeyword {
-    color: #ff7b72;
-}
-
-.TokenString {
-    color: #a5d6ff;
-}
-
-.TokenFlag {
-    color: #79c0ff;
-}
-
-.TokenComment {
-    color: var(--TextMuted);
-}
-
-.QuickStartGrid {
-    display: grid;
-    gap: 16px;
-}
-
-.ToolsHeader {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 36px;
-}
-
-.SearchInputWrapper {
-    position: relative;
-    width: 100%;
-    max-width: 340px;
-}
-
-.SearchInputWrapper i {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--TextMuted);
-    font-size: 14px;
-}
-
-.SearchInput {
-    width: 100%;
-    padding: 12px 16px 12px 42px;
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusFull);
-    color: var(--TextPrimary);
-    font-family: var(--FontBody);
-    font-size: 14px;
-    transition: border-color var(--TransitionFast);
-}
-
-.SearchInput::placeholder {
-    color: var(--TextMuted);
-}
-
-.SearchInput:focus {
-    outline: none;
-    border-color: var(--AccentPrimary);
-}
-
-.CategoryFilterRow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.CategoryFilterButton {
-    padding: 9px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--TextSecondary);
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusFull);
-    transition:
-        color var(--TransitionFast),
-        border-color var(--TransitionFast),
-        background-color var(--TransitionFast);
-}
-
-.CategoryFilterButton:hover {
-    color: var(--TextPrimary);
-}
-
-.CategoryFilterButton.CategoryFilterButtonActive {
-    color: var(--BackgroundPrimary);
-    background-color: var(--AccentPrimary);
-    border-color: var(--AccentPrimary);
-}
-
-.CategoryGroup {
-    margin-bottom: 44px;
-}
-
-.CategoryGroupHeader {
-    display: flex;
-    align-items: center;
     gap: 12px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
+    padding: 16px 20px;
+    background-color: rgba(1, 4, 9, 0.45);
     border-bottom: 1px solid var(--BorderMuted);
 }
 
-.CategoryIcon {
-    display: flex;
+.ModalTitleGroup {
+    min-width: 0;
+    flex: 1;
+}
+
+.ModalCategoryBadge {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: var(--RadiusMedium);
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
+    gap: 6px;
+    margin-bottom: 6px;
+    font-family: var(--FontMono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
     color: var(--AccentPrimary);
-    font-size: 16px;
-    flex-shrink: 0;
 }
 
-.CategoryGroupTitle {
-    font-family: var(--FontDisplay);
-    font-weight: 700;
-    font-size: 23px;
-}
-
-.CategoryGroupCount {
-    margin-left: auto;
-    font-family: var(--FontMono);
-    font-size: 12px;
-    color: var(--TextMuted);
-    border: 1px solid var(--BorderDefault);
-    padding: 4px 10px;
-    border-radius: var(--RadiusFull);
-}
-
-.ToolGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 14px;
-}
-
-.ToolCard {
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusMedium);
-    padding: 20px;
-    transition:
-        border-color var(--TransitionFast),
-        transform var(--TransitionFast);
-}
-
-.ToolCard:hover {
-    border-color: var(--AccentPrimary);
-    transform: translateY(-3px);
-}
-
-.ToolCardName {
-    font-family: var(--FontMono);
-    font-size: 15px;
+.ModalHeader h3 {
+    margin: 0;
+    font-size: clamp(16px, 2.5vw, 19px);
     font-weight: 700;
     color: var(--TextPrimary);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    overflow-wrap: anywhere;
     word-break: break-word;
 }
 
-.ToolCardName i {
-    color: var(--AccentSuccess);
-    font-size: 12px;
-}
-
-.ToolCardDescription {
-    font-size: 13.5px;
-    color: var(--TextSecondary);
-    line-height: 1.6;
-}
-
-.ToolGroupHidden {
-    display: none !important;
-}
-
-.EmptyResultsMessage {
-    display: none;
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--TextMuted);
-    font-size: 15px;
-}
-
-.EmptyResultsMessage.EmptyResultsMessageVisible {
-    display: block;
-}
-
-.StructureLayout {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 32px;
-    align-items: start;
-}
-
-.StructureTree {
-    background-color: var(--BackgroundTertiary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusMedium);
-    padding: 24px 28px;
-    font-family: var(--FontMono);
-    font-size: 14px;
-    line-height: 2;
-    color: var(--TextSecondary);
-    overflow-x: auto;
-}
-
-.StructureTree .TreeRoot {
-    color: var(--AccentPrimary);
-    font-weight: 700;
-}
-
-.StructureTree .TreeFile {
-    color: var(--TextPrimary);
-}
-
-.StructureNotes {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.StructureNoteCard {
-    display: flex;
-    gap: 14px;
-    padding: 18px;
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusMedium);
-}
-
-.StructureNoteIcon {
-    display: flex;
+.ModalCloseBtn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--RadiusSmall);
-    background-color: var(--BackgroundElevated);
-    color: var(--AccentPrimary);
-    font-size: 14px;
-    flex-shrink: 0;
-}
-
-.StructureNoteTitle {
-    font-weight: 600;
-    margin-bottom: 4px;
-    font-size: 14.5px;
-}
-
-.StructureNoteText {
-    font-size: 13.5px;
+    background: transparent;
     color: var(--TextSecondary);
-    line-height: 1.6;
-}
-
-.ConventionsGrid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-}
-
-.ConventionCard {
-    display: flex;
-    gap: 16px;
-    padding: 22px;
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    border-radius: var(--RadiusMedium);
-}
-
-.ConventionNumber {
-    font-family: var(--FontDisplay);
-    font-weight: 800;
-    font-size: 28px;
-    color: var(--AccentPrimary);
-    line-height: 1;
-    flex-shrink: 0;
-}
-
-.ConventionTitle {
-    font-weight: 600;
-    margin-bottom: 6px;
-    font-size: 15px;
-}
-
-.ConventionText {
-    font-size: 13.5px;
-    color: var(--TextSecondary);
-    line-height: 1.6;
-}
-
-.ContributingGrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-.StepList {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.StepItem {
-    display: flex;
-    gap: 18px;
-}
-
-.StepNumber {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--RadiusFull);
-    border: 1px solid var(--BorderDefault);
-    background-color: var(--BackgroundSecondary);
-    font-family: var(--FontMono);
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--AccentPrimary);
-    flex-shrink: 0;
-}
-
-.StepTitle {
-    font-weight: 600;
-    margin-bottom: 4px;
-    font-size: 15px;
-}
-
-.StepText {
-    font-size: 13.5px;
-    color: var(--TextSecondary);
-    line-height: 1.6;
-}
-
-.StepText code {
-    font-family: var(--FontMono);
-    background-color: var(--BackgroundSecondary);
-    border: 1px solid var(--BorderDefault);
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-size: 12.5px;
-    color: var(--AccentPrimary);
-}
-
-.ResponsibleUseCard {
-    display: flex;
-    gap: 16px;
-    padding: 24px;
-    background-color: rgba(248, 81, 73, 0.08);
-    border: 1px solid rgba(248, 81, 73, 0.4);
-    border-radius: var(--RadiusMedium);
-    margin-top: 28px;
-}
-
-.ResponsibleUseIcon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: var(--RadiusMedium);
-    background-color: rgba(248, 81, 73, 0.14);
-    color: var(--AccentDanger);
+    border: none;
     font-size: 16px;
-    flex-shrink: 0;
+    cursor: pointer;
+    transition:
+        color 0.16s var(--EaseSmooth),
+        transform 0.2s var(--EaseSpring);
 }
 
-.ResponsibleUseTitle {
-    font-weight: 700;
-    margin-bottom: 6px;
-    font-size: 15px;
-    color: var(--TextPrimary);
-}
-
-.ResponsibleUseText {
-    font-size: 13.5px;
-    color: var(--TextSecondary);
-    line-height: 1.7;
-}
-
-.SiteFooter {
-    border-top: 1px solid var(--BorderMuted);
-    padding: 56px 0 36px;
-}
-
-.FooterGrid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    gap: 32px;
-    margin-bottom: 44px;
-}
-
-.FooterBrand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--FontDisplay);
-    font-weight: 700;
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.FooterBrand i {
+.ModalCloseBtn:hover {
     color: var(--AccentPrimary);
+    transform: rotate(90deg);
 }
 
-.FooterTagline {
-    color: var(--TextMuted);
-    font-size: 13.5px;
-    max-width: 280px;
-    line-height: 1.6;
-}
-
-.FooterColumnTitle {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--TextMuted);
-    margin-bottom: 16px;
-}
-
-.FooterLinkList {
+.ModalBody {
+    padding: 18px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 16px;
+    min-width: 0;
 }
 
-.FooterLink {
+.ModalDesc {
+    margin: 0;
     font-size: 14px;
     color: var(--TextSecondary);
-    transition: color var(--TransitionFast);
-    width: fit-content;
 }
 
-.FooterLink:hover {
-    color: var(--AccentPrimary);
-}
-
-.FooterBottom {
+.ModalMetaBar {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 28px;
-    border-top: 1px solid var(--BorderMuted);
-    font-size: 13px;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ModalSectionTitle {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--TextMuted);
 }
 
-.FooterSocialRow {
+.ModalExampleList {
     display: flex;
+    flex-direction: column;
     gap: 10px;
+    min-width: 0;
+}
+
+.ModalExampleItem {
+    border: 1px solid var(--BorderDefault);
+    border-radius: var(--RadiusSm);
+    overflow: hidden;
+    background-color: var(--BgInset);
+    min-width: 0;
+}
+
+.ModalExampleHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--BorderMuted);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--TextSecondary);
+}
+
+.ModalExampleHead span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ModalExampleItem pre {
+    margin: 0;
+    padding: 12px;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ModalExampleItem pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 12.5px;
+    color: var(--TextPrimary);
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.ModalNotesList {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--TextSecondary);
+    overflow-wrap: anywhere;
+}
+
+.ModalNotesList li {
+    margin-bottom: 6px;
+}
+
+.ToastContainer {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100vw - 24px);
+    pointer-events: none;
+}
+
+.ToastItem {
+    padding: 8px 14px;
+    background-color: var(--BgSurface);
+    color: var(--TextPrimary);
+    border: 1px solid var(--AccentBorder);
+    border-radius: var(--RadiusSm);
+    box-shadow: var(--ShadowFloat);
+    font-family: var(--FontMono);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    animation: ToastIn 0.26s var(--EaseSpring) forwards;
+}
+
+.ToastItem.Leaving {
+    animation: ToastOut 0.2s var(--EaseSmooth) forwards;
+}
+
+@keyframes ToastIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ToastOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+    }
+}
+
+.ToastItem i {
+    color: var(--AccentPrimary);
 }
 
 @media (max-width: 980px) {
-    .NavigationLinks {
-        display: none;
+    .HeroGrid,
+    .SplitIntroGrid,
+    .StructureGrid,
+    .ToolsGrid {
+        grid-template-columns: 1fr;
     }
 
-    .NavigationMenuToggle {
-        display: flex;
+    .DomainMatrix {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .FloatingSidebar {
+    .StatsGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .StatCell {
+        border-bottom: none;
+    }
+
+    .StatCell:nth-child(2) {
+        border-right: 1px solid var(--BorderMuted);
+    }
+
+    .StatCell:last-child {
+        border-right: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .TopbarDivider,
+    .ActiveSectionBadge {
         display: none;
     }
 
     .StatsGrid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .StructureLayout {
+    .StatCell:nth-child(2) {
+        border-right: none;
+    }
+
+    .StatCell:nth-child(1),
+    .StatCell:nth-child(2) {
+        border-bottom: 1px solid var(--BorderMuted);
+    }
+
+    .DomainMatrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .TwoColGrid {
         grid-template-columns: 1fr;
     }
 
-    .ContributingGrid {
-        grid-template-columns: 1fr;
-        gap: 44px;
+    .SearchPlaceholder,
+    .FloatingSearchBtn kbd {
+        display: none;
     }
 
-    .ConventionsGrid {
-        grid-template-columns: 1fr;
+    .FloatingSearchBtn {
+        width: 34px;
+        padding: 0;
     }
 
-    .FooterGrid {
-        grid-template-columns: 1fr 1fr;
+    .HeroSection {
+        padding: 24px 18px 20px;
+    }
+
+    .DepToggleGroup {
+        width: 100%;
+        display: flex;
+    }
+
+    .DepFilterBtn {
+        flex: 1;
+        text-align: center;
     }
 }
 
-@media (max-width: 640px) {
-    .FloatingNavbar {
-        padding: 0 8px 0 18px;
+@media (max-width: 520px) {
+    .FloatingTopbar {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        padding: 6px 8px;
     }
 
-    main {
-        padding-top: 130px;
+    .FloatingSidebar {
+        top: 62px;
+        left: 8px;
+        bottom: 8px;
+        max-width: calc(100vw - 16px);
     }
 
-    section {
-        padding: 64px 0;
+    .BtnLabel {
+        display: none;
+    }
+
+    .FloatingControlBtn {
+        width: 34px;
+        padding: 0;
+    }
+
+    .BrandText {
+        font-size: 16.5px;
+    }
+
+    .DocContainer {
+        padding: 78px 12px 44px;
     }
 
     .HeroActions {
         flex-direction: column;
     }
 
-    .ButtonPrimary,
-    .ButtonSecondary {
+    .BtnPrimary,
+    .BtnSecondary {
         width: 100%;
-        justify-content: center;
     }
 
-    .StatsGrid {
-        grid-template-columns: 1fr 1fr;
+    .HeroCommandBar {
+        width: 100%;
+        justify-content: space-between;
     }
 
-    .StatCard {
-        padding: 18px;
+    .SectionHeader {
+        gap: 10px;
     }
 
-    .FooterGrid {
-        grid-template-columns: 1fr;
-        gap: 28px;
+    .SectionIndex {
+        font-size: 20px;
+        min-width: 30px;
     }
 
-    .ToolsHeader {
-        flex-direction: column;
-        align-items: stretch;
+    .PanelPad,
+    .FilterShell {
+        padding: 14px;
     }
 
-    .SearchInputWrapper {
-        max-width: none;
+    .TabPanel {
+        padding: 12px;
+    }
+
+    .ToolModalBackdrop {
+        padding: 8px;
+        align-items: flex-end;
+    }
+
+    .ToolModal {
+        max-height: calc(100dvh - 16px);
+    }
+
+    .ModalHeader,
+    .ModalBody {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .LiquidPool {
+        animation: none !important;
+    }
+
+    .RevealItem,
+    .RevealBlock,
+    .RevealChild,
+    .ToolCard {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+@keyframes RainbowBorderFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
     }
 }
