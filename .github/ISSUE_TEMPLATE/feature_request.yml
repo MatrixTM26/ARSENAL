@@ -1,0 +1,41 @@
+name: Feature Request
+description: Suggest a new tool or improvement
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for enhancement proposals. Security vulnerabilities must be reported privately.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user problem or limitation would this feature address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired behavior and command-line interface.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Include workarounds or alternative designs you considered.
+  - type: textarea
+    id: authorization
+    attributes:
+      label: Responsible Use
+      description: Explain how the feature will keep network and security operations authorized and controlled.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Add examples, links, or mock output.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/MatrixTM26/ARSENAL/security/advisories/new
+    about: Report vulnerabilities privately through GitHub Security Advisories.
+  - name: Project Support
+    url: https://github.com/MatrixTM26/ARSENAL/blob/main/SUPPORT.md
+    about: Review usage and support guidance before opening an issue.
