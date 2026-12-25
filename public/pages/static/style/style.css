@@ -818,7 +818,7 @@ input:focus-visible {
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
-    padding: 0 10px 64px;
+    padding: 66px 10px 64px;
     min-width: 0;
 }
 
@@ -879,7 +879,7 @@ input:focus-visible {
     padding: 24px 20px 20px;
     border-radius: 0;
     clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
-    margin: 64px 0 14px;
+    margin: 0 0 14px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -922,7 +922,7 @@ input:focus-visible {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 16px;
+    margin: 0 0 18px;
 }
 
 .RepoBadge {
@@ -2694,11 +2694,11 @@ input:focus-visible {
     }
 
     .DocContainer {
-        padding: 0 8px 64px;
+        padding: 62px 8px 64px;
     }
 
     .HeroSection {
-        margin: 60px 0 12px;
+        margin: 0 0 12px;
         padding: 18px 14px 16px;
     }
 
@@ -2727,7 +2727,7 @@ input:focus-visible {
 
 @media (max-width: 520px) {
     .FloatingTopbar {
-        top: 8px;
+        top: 6px;
         left: 8px;
         right: 8px;
         padding: 6px 8px;
@@ -2754,7 +2754,7 @@ input:focus-visible {
     }
 
     .DocContainer {
-        padding: 78px 12px 44px;
+        padding: 58px 8px 64px;
     }
 
     .HeroActions {
