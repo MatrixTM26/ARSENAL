@@ -929,10 +929,17 @@ class ArsenalDocumentation {
             });
         });
 
+        let SearchTimer = null;
         this.ToolSearchInput.addEventListener("input", Event => {
-            this.SearchQuery = Event.target.value.trim().toLowerCase();
-            this.ClearSearchBtn.hidden = this.SearchQuery.length === 0;
-            this.RenderTools();
+            const Value = Event.target.value.trim().toLowerCase();
+            this.ClearSearchBtn.hidden = Value.length === 0;
+            if (SearchTimer) {
+                window.clearTimeout(SearchTimer);
+            }
+            SearchTimer = window.setTimeout(() => {
+                this.SearchQuery = Value;
+                this.RenderTools();
+            }, 70);
         });
 
         this.ClearSearchBtn.addEventListener("click", () => {
@@ -1233,18 +1240,6 @@ class ArsenalDocumentation {
         }
         if (this.Topbar) {
             this.Topbar.classList.toggle("Scrolled", ScrollTop > 16);
-        }
-        if (!this.ReducedMotion) {
-            if (this.CanvasGridLayer) {
-                const GridShift = Math.min(ScrollTop * 0.08, 40);
-                this.CanvasGridLayer.style.transform = `translate3d(0, ${-GridShift}px, 0)`;
-            }
-            if (this.HeroParallaxTarget && ScrollTop < 640) {
-                const HeroShift = ScrollTop * 0.1;
-                const HeroOpacity = Math.max(1 - ScrollTop / 580, 0.3);
-                this.HeroParallaxTarget.style.transform = `translate3d(0, ${HeroShift}px, 0)`;
-                this.HeroParallaxTarget.style.opacity = `${HeroOpacity}`;
-            }
         }
 
         const ShowBackToTop = ScrollTop > 280;

@@ -101,7 +101,6 @@ body {
     font-size: 15px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
 }
 
 .LiquidAmbient {
@@ -115,50 +114,39 @@ body {
 .LiquidPool {
     position: absolute;
     border-radius: 50%;
-    filter: blur(120px);
     opacity: 0.14;
-    will-change: transform;
+    pointer-events: none;
 }
 
 .PoolOne {
-    width: 48vw;
-    height: 48vw;
-    max-width: 640px;
-    max-height: 640px;
-    top: -16%;
-    left: -10%;
-    background: radial-gradient(circle, #1f6feb 0%, transparent 70%);
-    animation: DriftOne 24s ease-in-out infinite alternate;
+    width: 60vw;
+    height: 60vw;
+    max-width: 720px;
+    max-height: 720px;
+    top: -22%;
+    left: -14%;
+    background: radial-gradient(
+        circle,
+        rgba(31, 111, 235, 0.55) 0%,
+        rgba(31, 111, 235, 0.12) 45%,
+        transparent 72%
+    );
 }
 
 .PoolTwo {
-    width: 42vw;
-    height: 42vw;
-    max-width: 560px;
-    max-height: 560px;
-    bottom: -14%;
-    right: -8%;
-    background: radial-gradient(circle, #30363d 0%, transparent 72%);
-    opacity: 0.24;
-    animation: DriftTwo 28s ease-in-out infinite alternate;
-}
-
-@keyframes DriftOne {
-    0% {
-        transform: translate3d(0, 0, 0);
-    }
-    100% {
-        transform: translate3d(7vw, 6vh, 0);
-    }
-}
-
-@keyframes DriftTwo {
-    0% {
-        transform: translate3d(0, 0, 0);
-    }
-    100% {
-        transform: translate3d(-6vw, -5vh, 0);
-    }
+    width: 54vw;
+    height: 54vw;
+    max-width: 640px;
+    max-height: 640px;
+    bottom: -20%;
+    right: -12%;
+    opacity: 0.2;
+    background: radial-gradient(
+        circle,
+        rgba(48, 54, 61, 0.7) 0%,
+        rgba(48, 54, 61, 0.15) 45%,
+        transparent 72%
+    );
 }
 
 .CanvasGridLayer {
@@ -182,17 +170,14 @@ body {
         rgba(0, 0, 0, 0.2) 55%,
         rgba(0, 0, 0, 0.05) 100%
     );
-    will-change: transform;
 }
 
 .GlassSurface {
     background: linear-gradient(
         160deg,
-        var(--BgGlassTop) 0%,
-        var(--BgGlassBottom) 100%
+        rgba(22, 27, 34, 0.92) 0%,
+        rgba(13, 17, 23, 0.88) 100%
     );
-    backdrop-filter: blur(18px) saturate(135%);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
     border: 1px solid var(--BorderDefault);
     border-top-color: var(--GlassRim);
     box-shadow: var(--ShadowGlass);
@@ -234,15 +219,15 @@ input:focus-visible {
 
 .FloatingTopbar {
     position: fixed;
-    top: 12px;
-    left: 12px;
-    right: 12px;
+    top: 8px;
+    left: 10px;
+    right: 10px;
     z-index: 40;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    max-width: 1180px;
+    max-width: 100%;
     margin: 0 auto;
     padding: 7px 14px 7px 12px;
     background:
@@ -255,11 +240,9 @@ input:focus-visible {
         ),
         linear-gradient(
             180deg,
-            rgba(22, 27, 34, 0.88) 0%,
-            rgba(13, 17, 23, 0.84) 100%
+            rgba(22, 27, 34, 0.96) 0%,
+            rgba(13, 17, 23, 0.95) 100%
         );
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
     border: 1px solid var(--BorderDefault);
     border-top-color: var(--GlassRim);
     clip-path: polygon(
@@ -492,9 +475,7 @@ input:focus-visible {
     position: fixed;
     inset: 0;
     z-index: 48;
-    background-color: rgba(1, 4, 9, 0.68);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background-color: rgba(1, 4, 9, 0.78);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -529,11 +510,9 @@ input:focus-visible {
         ),
         linear-gradient(
             170deg,
-            rgba(22, 27, 34, 0.95) 0%,
-            rgba(13, 17, 23, 0.93) 100%
+            rgba(22, 27, 34, 0.98) 0%,
+            rgba(13, 17, 23, 0.97) 100%
         );
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
     border: 1px solid var(--BorderDefault);
     border-top-color: var(--GlassRim);
     clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
@@ -583,12 +562,12 @@ input:focus-visible {
     opacity: 0;
     pointer-events: none;
     z-index: 4;
-    transition: opacity 0.28s var(--EaseSmooth);
-    animation: RainbowBorderFlow 4s linear infinite;
+    transition: opacity 0.24s var(--EaseSmooth);
 }
 
 .FloatingSidebar:hover::after {
     opacity: 0.75;
+    animation: RainbowBorderFlow 4s linear infinite;
 }
 
 .FloatingSidebar.Open {
@@ -762,8 +741,7 @@ input:focus-visible {
     mask-composite: exclude;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.24s var(--EaseSmooth);
-    animation: RainbowBorderFlow 3.4s linear infinite;
+    transition: opacity 0.22s var(--EaseSmooth);
 }
 
 .NavLink i,
@@ -787,6 +765,7 @@ input:focus-visible {
 .NavLink.Active::after,
 .NavFilterBtn.Active::after {
     opacity: 1;
+    animation: RainbowBorderFlow 3.4s linear infinite;
 }
 
 .NavLink.Active,
@@ -837,9 +816,9 @@ input:focus-visible {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1140px;
+    max-width: 100%;
     margin: 0 auto;
-    padding: 0 20px 36px;
+    padding: 0 10px 64px;
     min-width: 0;
 }
 
@@ -897,12 +876,10 @@ input:focus-visible {
 
 .HeroSection {
     position: relative;
-    padding: 36px 32px 28px;
+    padding: 24px 20px 20px;
     border-radius: 0;
     clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
-    margin: 86px 0 0;
-    min-height: calc(100vh - 110px);
-    min-height: calc(100svh - 110px);
+    margin: 64px 0 14px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1162,8 +1139,8 @@ input:focus-visible {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 24px;
-    padding-top: 20px;
+    margin-top: 18px;
+    padding-top: 14px;
     border-top: 1px solid var(--BorderMuted);
 }
 
@@ -1182,9 +1159,11 @@ input:focus-visible {
             rgba(1, 4, 9, 0.28) 50%,
             rgba(13, 17, 23, 0.14) 100%
         ),
-        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
-    backdrop-filter: blur(14px) saturate(135%);
-    -webkit-backdrop-filter: blur(14px) saturate(135%);
+        linear-gradient(
+            160deg,
+            rgba(22, 27, 34, 0.92) 0%,
+            rgba(13, 17, 23, 0.88) 100%
+        );
     border: 1px solid var(--BorderDefault);
     border-top-color: var(--GlassRim);
     clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
@@ -1192,6 +1171,7 @@ input:focus-visible {
     cursor: pointer;
     min-width: 0;
     overflow: hidden;
+    contain: layout style;
     transition:
         transform 0.22s var(--EaseSpring),
         border-color 0.18s var(--EaseSmooth),
@@ -1236,8 +1216,7 @@ input:focus-visible {
     opacity: 0;
     pointer-events: none;
     z-index: 4;
-    transition: opacity 0.25s var(--EaseSmooth);
-    animation: RainbowBorderFlow 3.2s linear infinite;
+    transition: opacity 0.22s var(--EaseSmooth);
 }
 
 .DomainTile i {
@@ -1282,6 +1261,7 @@ input:focus-visible {
 .DomainTile:hover::after,
 .DomainTile.Active::after {
     opacity: 1;
+    animation: RainbowBorderFlow 3.2s linear infinite;
 }
 
 .DomainTile:hover::before {
@@ -1323,32 +1303,28 @@ input:focus-visible {
 }
 
 .DocSection {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 92px 0 40px;
+    padding: 20px 0 16px;
     margin-bottom: 0;
+    border-top: 1px solid rgba(48, 54, 61, 0.3);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
     min-width: 0;
 }
 
 #ToolsCatalog {
-    justify-content: flex-start;
-    padding-top: 96px;
+    padding-top: 20px;
 }
 
 #ResponsibleUse {
-    min-height: calc(100vh - 96px);
-    min-height: calc(100svh - 96px);
+    padding: 18px 0 16px;
 }
 
 .SectionHeader {
     display: flex;
     align-items: flex-start;
-    gap: 14px;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--BorderMuted);
     min-width: 0;
 }
@@ -1733,8 +1709,14 @@ input:focus-visible {
 .ToolsGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
     min-width: 0;
+}
+
+@media (min-width: 1180px) {
+    .ToolsGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 .ToolCard {
@@ -1743,7 +1725,7 @@ input:focus-visible {
     flex-direction: column;
     min-width: 0;
     width: 100%;
-    padding: 19px 18px 15px;
+    padding: 18px 16px 14px;
     background:
         linear-gradient(
             135deg,
@@ -1752,9 +1734,11 @@ input:focus-visible {
             rgba(1, 4, 9, 0.3) 50%,
             rgba(13, 17, 23, 0.12) 100%
         ),
-        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+        linear-gradient(
+            160deg,
+            rgba(22, 27, 34, 0.92) 0%,
+            rgba(13, 17, 23, 0.88) 100%
+        );
     border: 1px solid var(--BorderDefault);
     border-top-color: var(--GlassRim);
     clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
@@ -1767,6 +1751,7 @@ input:focus-visible {
     opacity: 0;
     transform: translateY(14px);
     animation: CardEnter 0.38s var(--EaseSpring) forwards;
+    contain: layout style;
     transition:
         border-color 0.2s var(--EaseSmooth),
         background-color 0.2s var(--EaseSmooth),
@@ -1812,8 +1797,7 @@ input:focus-visible {
     opacity: 0;
     pointer-events: none;
     z-index: 4;
-    transition: opacity 0.28s var(--EaseSmooth);
-    animation: RainbowBorderFlow 3.2s linear infinite;
+    transition: opacity 0.22s var(--EaseSmooth);
 }
 
 .ToolCard > * {
@@ -1849,6 +1833,7 @@ input:focus-visible {
 .ToolCard:hover::after,
 .ToolCard:focus-visible::after {
     opacity: 1;
+    animation: RainbowBorderFlow 3.2s linear infinite;
 }
 
 .ToolCard:active {
@@ -1995,7 +1980,7 @@ input:focus-visible {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding: 16px 20px 16px 16px;
+    padding: 15px 18px 15px 15px;
     background:
         linear-gradient(
             135deg,
@@ -2004,14 +1989,17 @@ input:focus-visible {
             rgba(1, 4, 9, 0.28) 50%,
             rgba(13, 17, 23, 0.12) 100%
         ),
-        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
-    backdrop-filter: blur(18px) saturate(135%);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
+        linear-gradient(
+            160deg,
+            rgba(22, 27, 34, 0.92) 0%,
+            rgba(13, 17, 23, 0.88) 100%
+        );
     border: 1px solid var(--BorderDefault);
     border-top-color: var(--GlassRim);
     clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
     min-width: 0;
     overflow: hidden;
+    contain: layout style;
     transition:
         border-color 0.2s var(--EaseSmooth),
         transform 0.22s var(--EaseSpring);
@@ -2055,8 +2043,7 @@ input:focus-visible {
     opacity: 0;
     pointer-events: none;
     z-index: 4;
-    transition: opacity 0.28s var(--EaseSmooth);
-    animation: RainbowBorderFlow 3.4s linear infinite;
+    transition: opacity 0.22s var(--EaseSmooth);
 }
 
 .InfoRow:hover {
@@ -2066,6 +2053,7 @@ input:focus-visible {
 
 .InfoRow:hover::after {
     opacity: 1;
+    animation: RainbowBorderFlow 3.4s linear infinite;
 }
 
 .InfoRow:hover::before {
@@ -2156,7 +2144,7 @@ input:focus-visible {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding: 18px 22px 18px 20px;
+    padding: 16px 20px 16px 18px;
     background:
         linear-gradient(
             135deg,
@@ -2165,9 +2153,11 @@ input:focus-visible {
             rgba(1, 4, 9, 0.28) 50%,
             rgba(13, 17, 23, 0.14) 100%
         ),
-        linear-gradient(160deg, var(--BgGlassTop) 0%, var(--BgGlassBottom) 100%);
-    backdrop-filter: blur(18px) saturate(135%);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
+        linear-gradient(
+            160deg,
+            rgba(22, 27, 34, 0.92) 0%,
+            rgba(13, 17, 23, 0.88) 100%
+        );
     border: 1px solid var(--BorderDefault);
     border-left: 3px solid var(--AccentPrimary);
     clip-path: polygon(
@@ -2222,12 +2212,12 @@ input:focus-visible {
     opacity: 0;
     pointer-events: none;
     z-index: 4;
-    transition: opacity 0.28s var(--EaseSmooth);
-    animation: RainbowBorderFlow 3.6s linear infinite;
+    transition: opacity 0.22s var(--EaseSmooth);
 }
 
 .CalloutBox:hover::after {
     opacity: 1;
+    animation: RainbowBorderFlow 3.6s linear infinite;
 }
 
 .CalloutBody {
@@ -2317,11 +2307,9 @@ input:focus-visible {
     padding: 0;
     background: linear-gradient(
         160deg,
-        rgba(22, 27, 34, 0.9) 0%,
-        rgba(13, 17, 23, 0.88) 100%
+        rgba(22, 27, 34, 0.94) 0%,
+        rgba(13, 17, 23, 0.92) 100%
     );
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     color: var(--TextPrimary);
     border: 1px solid var(--BorderDefault);
     border-radius: var(--RadiusSm);
@@ -2370,8 +2358,6 @@ input:focus-visible {
     justify-content: center;
     padding: 16px;
     background-color: rgba(1, 4, 9, 0.8);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -2398,8 +2384,6 @@ input:focus-visible {
         rgba(22, 27, 34, 0.96) 0%,
         rgba(13, 17, 23, 0.94) 100%
     );
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--BorderDefault);
     border-top-color: var(--GlassRim);
     border-radius: var(--RadiusLg);
@@ -2703,8 +2687,31 @@ input:focus-visible {
         padding: 0;
     }
 
+    .FloatingTopbar {
+        left: 8px;
+        right: 8px;
+        top: 6px;
+    }
+
+    .DocContainer {
+        padding: 0 8px 64px;
+    }
+
     .HeroSection {
-        padding: 24px 18px 20px;
+        margin: 60px 0 12px;
+        padding: 18px 14px 16px;
+    }
+
+    .DocSection {
+        padding: 16px 0 14px;
+    }
+
+    #ToolsCatalog {
+        padding-top: 16px;
+    }
+
+    #ResponsibleUse {
+        padding: 14px 0 14px;
     }
 
     .DepToggleGroup {
