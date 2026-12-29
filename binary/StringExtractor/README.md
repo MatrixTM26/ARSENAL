@@ -34,3 +34,7 @@ python binary/StringExtractor/StringExtractor.py --File sample.bin --MinimumLeng
 - Large files are memory mapped.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

@@ -39,3 +39,7 @@ python crypto/SecretGenerator/SecretGenerator.py Identifier --Count 3
 - Uses the `secrets` module, which draws from the operating system random source.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

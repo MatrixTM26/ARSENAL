@@ -28,3 +28,7 @@ python binary/FileIdentifier/FileIdentifier.py sample.bin --Structured
 - MD5 and SHA1 are included for indicator lookups, not for security.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

@@ -28,3 +28,7 @@ python system/DeviceInformation/DeviceInformation.py --Structured
 - Values the platform does not expose are shown as `NotAvailable`.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

@@ -77,3 +77,7 @@ python debug/AndroidDebugBridgeRemote/AndroidDebugBridgeRemote.py --Serial 192.1
 - Run `Disconnect` when finished and do not leave network debugging enabled on untrusted networks.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

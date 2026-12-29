@@ -39,3 +39,7 @@ python binary/HexDumper/HexDumper.py Restore --Text "41 72 73 65 6e 61 6c" --Out
 - `Restore` accepts plain hexadecimal. Use `Dump --Plain` for round trips.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

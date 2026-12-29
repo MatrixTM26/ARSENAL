@@ -41,3 +41,7 @@ python crypto/DataEncryptor/DataEncryptor.py Encrypt --File sample.bin --Output 
 - Data is processed in memory. There is no password recovery.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

@@ -35,3 +35,7 @@ python web/JavaScriptObjectNotationWebTokenInspector/JavaScriptObjectNotationWeb
 - Decoding is not verification: never trust claims from an unverified token.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

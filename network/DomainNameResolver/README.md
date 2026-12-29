@@ -34,3 +34,7 @@ python network/DomainNameResolver/DomainNameResolver.py Records example.com --Ty
 - Supported types: A, AAAA, CNAME, MX, NS, TXT, SOA, CAA.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

@@ -34,3 +34,7 @@ python crypto/BaseEncoder/BaseEncoder.py Encode --Scheme Base64WebSafe --File sa
 - Encoding is not encryption.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

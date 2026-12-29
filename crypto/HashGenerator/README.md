@@ -40,3 +40,7 @@ python crypto/HashGenerator/HashGenerator.py Generate --Text "payload" --KeyVari
 - MD5 and SHA1 are broken for security purposes.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

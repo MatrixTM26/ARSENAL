@@ -39,3 +39,7 @@ python developer/QuickResponseGenerator/QuickResponseGenerator.py --Text "https:
 - PNG output is written by the tool itself, so Pillow is not required.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

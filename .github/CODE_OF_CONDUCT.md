@@ -1,95 +1,23 @@
-# Contributor Covenant Code of Conduct
+# Code of Conduct
 
-## Our Pledge
+## Our Commitment
 
-We as members, contributors, and maintainers pledge to make participation in our
-community a harassment-free experience for everyone, regardless of age, body size,
-visible or invisible disability, ethnicity, sex characteristics, gender identity and
-expression, level of experience, education, socioeconomic status, nationality,
-personal appearance, race, caste, color, religion, or sexual identity and orientation.
+We are committed to providing a respectful, inclusive, and constructive environment for everyone participating in this project.
 
-We pledge to act and interact in ways that contribute to an open, welcoming,
-diverse, inclusive, and healthy community.
+## Expected Behavior
 
-## Our Standards
+- Treat others with respect and communicate constructively.
+- Accept good-faith feedback and focus discussion on the project.
+- Respect privacy and do not publish personal or sensitive information.
 
-Examples of behavior that contributes to a positive environment include:
+## Unacceptable Behavior
 
-- Demonstrating empathy and kindness toward other people.
-- Being respectful of differing opinions, viewpoints, and experiences.
-- Giving and gracefully accepting constructive feedback.
-- Accepting responsibility and apologizing to those affected by mistakes.
-- Focusing on what is best for the community and the project.
-
-Examples of unacceptable behavior include:
-
-- The use of sexualized language or imagery, and sexual attention or advances.
-- Trolling, insulting or derogatory comments, personal or political attacks.
-- Public or private harassment.
-- Publishing another person's private information without explicit permission.
-- Other conduct that could reasonably be considered inappropriate in a professional setting.
-
-## Enforcement Responsibilities
-
-Project maintainers are responsible for clarifying and enforcing our standards of
-acceptable behavior and will take appropriate and fair corrective action in response
-to any behavior they deem inappropriate, threatening, offensive, or harmful.
-
-Maintainers have the right and responsibility to remove, edit, or reject comments,
-commits, code, wiki edits, issues, and other contributions that are not aligned with
-this Code of Conduct, or to temporarily or permanently ban any contributor for
-behavior deemed inappropriate.
-
-## Scope
-
-This Code of Conduct applies within all project spaces and also applies when an
-individual is officially representing the project in public spaces.
+Harassment, discrimination, threats, personal attacks, doxxing, and disruptive or abusive conduct are not acceptable.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported
-through a private GitHub communication channel with the maintainer. The maintainers
-will review and investigate all reports promptly and fairly.
+Project maintainers may edit or remove content that violates this code and may limit participation when necessary. Decisions will be made with the safety of participants and the health of the project in mind.
 
-Maintainers are obligated to respect the privacy and security of the reporter.
+## Reporting
 
-## Enforcement Guidelines
-
-Project maintainers will follow these guidelines when determining consequences:
-
-### 1. Correction
-
-**Community impact:** Use of inappropriate language or other behavior deemed
-unprofessional or unwelcome.
-
-**Consequence:** A private, written warning explaining why the behavior was
-inappropriate and a request for a public or private apology if appropriate.
-
-### 2. Warning
-
-**Community impact:** A violation through a single incident or series of actions.
-
-**Consequence:** A warning with consequences for continued behavior. No
-interaction with the people involved for a specified period. This includes avoiding
-interaction in project spaces and external communication channels.
-
-### 3. Temporary Ban
-
-**Community impact:** A serious violation of community standards.
-
-**Consequence:** A temporary ban from any interaction or public communication with
-the project community for a specified period.
-
-### 4. Permanent Ban
-
-**Community impact:** Demonstrating a pattern of violation, sustained harassment,
-or threat or harm toward the community.
-
-**Consequence:** A permanent ban from any public interaction within the project.
-
-## Attribution
-
-This Code of Conduct is adapted from the [Contributor Covenant][homepage],
-version 2.1.
-
-[homepage]: https://www.contributor-covenant.org
+Report a conduct concern privately to the maintainers at [COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com). Include enough context to assess the concern; reports will be handled as confidentially as practical.

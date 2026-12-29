@@ -34,3 +34,7 @@ python debug/LogAnalyzer/LogAnalyzer.py --File server.log --Structured
 - Accepts piped input such as `journalctl`.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

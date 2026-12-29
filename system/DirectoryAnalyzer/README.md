@@ -27,3 +27,7 @@ python system/DirectoryAnalyzer/DirectoryAnalyzer.py . --Top 25 --Structured
 - Symbolic links are skipped and unreadable items are counted.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

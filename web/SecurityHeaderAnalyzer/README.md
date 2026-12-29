@@ -29,3 +29,7 @@ python web/SecurityHeaderAnalyzer/SecurityHeaderAnalyzer.py https://example.com 
 - The score counts header presence. It does not prove that a policy is strong.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

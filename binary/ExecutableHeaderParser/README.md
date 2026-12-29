@@ -29,3 +29,7 @@ python binary/ExecutableHeaderParser/ExecutableHeaderParser.py program.exe --Str
 - Mach-O: PIE and stack execution flags, plus universal binary architectures.
 
 Run with `--help` to see every option.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)
