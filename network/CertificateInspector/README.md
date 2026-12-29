@@ -31,4 +31,4 @@ Run with `--help` to see every option.
 
 ## Contact
 
-[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)
+[CONTACT](mailto:anonymous.matrixtm26.dev@gmail.com)
